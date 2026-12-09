@@ -196,13 +196,15 @@
             const centerLng = Number(mapEl.getAttribute('data-center-lng') || 108.1583);
             const map = window.L.map(mapEl).setView([centerLat, centerLng], 13);
 
-            window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
                 maxZoom: 19,
-                attribution: '&copy; OpenStreetMap',
+                attribution: '&copy; Esri &amp; OpenStreetMap contributors',
             }).addTo(map);
 
+            const bounds = [];
             motels.forEach((m) => {
                 if (!m.lat || !m.lng) return;
+                bounds.push([m.lat, m.lng]);
                 const marker = window.L.marker([m.lat, m.lng]).addTo(map);
                 const popupNode = document.createElement('div');
                 const title = document.createElement('strong');
@@ -222,6 +224,9 @@
                 }
                 marker.bindPopup(popupNode);
             });
+            if (bounds.length > 1) {
+                map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+            }
         } catch (err) {
             // Ignore map errors
         }
