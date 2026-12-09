@@ -1,101 +1,63 @@
-# ⚽ Sân Bóng Thắng Lợi - Nhóm 11 (Bài tập nhóm số 7: Bảo mật ứng dụng web)
+# 🏠 Trọ Sinh Viên — Đồ án LTW19: Tìm phòng trọ và Quản lý nhà trọ (Nhóm W11)
 
-Website quản lý và đặt sân bóng đá Thắng Lợi được gia cố bảo mật toàn diện trong khuôn khổ học phần: **Thiết kế và Lập trình Web** (Bài tập thực hành nhóm số 7 – Chương 7: Bảo mật ứng dụng web).
+- **Mã đề tài:** LTW19 (`★★☆`) — Tìm phòng trọ và quản lý nhà trọ
+- **Framework & Công nghệ:** **Laravel 13.45.0** (PHP 8.4, MVC, Eloquent ORM, Blade), **MySQL / MariaDB** (hỗ trợ SQLite chạy thử nhanh), **Bootstrap 5.3**, **Chart.js 4.4**, **Leaflet 1.9 + OpenStreetMap**, **VNPay Sandbox API (HMAC-SHA512 + IPN)**.
 
----
+## 👥 Bảng phân công chức năng chính (Nhóm W11)
 
-## 👥 Thông tin nhóm 11
+| TT | Họ và tên | Mã SV | GitHub | Chức năng phụ trách (từ CSDL → Giao diện) |
+|:---|:---|:---|:---|:---|
+| 1 | **Phimmasone Khamphouvanh** | `3120224192` | `LuckyXD56` | Kiến trúc Laravel MVC, Xác thực & Bảo mật (CSRF, Role/Motel Middleware, giới hạn đăng nhập sai), Lập hóa đơn điện nước hàng loạt (`DB::transaction`), VNPay Sandbox & IPN |
+| 2 | **Nguyễn Quý Minh Hoàng** | `3120224060` | `nguyenquyminhhoang` | Trang chủ tìm phòng (tìm có/không dấu, lọc nhiều tiêu chí, phân trang), Trang chi tiết phòng, Đặt lịch & Quản lý lịch hẹn xem phòng |
+| 3 | **Lê Nguyễn Gia Nhân** | `3120224105` | `Gianhanle999` | Giao diện Bootstrap 5 responsive, Bản đồ Leaflet + OpenStreetMap + khoảng cách Haversine, Thống kê Chart.js lọc theo khoảng ngày |
+| 4 | **Silaphet Thit** | `3120224188` | `Silaphet` | Quản trị hệ thống (duyệt Chủ trọ, duyệt tin phòng, CRUD Khu vực & Tiện ích, khóa tài khoản), REST API (`/api/rooms`, `/api/appointments`, `/api/invoices`) & `api.http` |
+| 5 | **Trương Nguyễn Ngọc Phú** | `3120224111` | `phutruong317-cloud` | Thiết kế CSDL 3NF (15 bảng, Migrations & 33 phòng Seeder), Phân hệ Chủ trọ/Quản lý (CRUD phòng + N-N tiện ích, Hợp đồng + in A4, Báo sự cố kèm ảnh) |
 
-- **Trường:** Trường Đại học Sư phạm - Đại học Đà Nẵng
-- **Khoa:** Toán - Tin
-- **Nhóm:** 11
-- **Học kỳ:** 1, Năm học: 2026 – 2027
-- **Kho GitHub:** [https://github.com/LuckyXD56/ltweb-doan-nhom11](https://github.com/LuckyXD56/ltweb-doan-nhom11)
+## 🚀 Cài đặt và chạy dự án
 
-### Danh sách thành viên và phân công Biện pháp bảo mật (Bảng 1)
-
-| TT | Họ và tên | Mã sinh viên | Tài khoản GitHub | Vai trò | Biện pháp phụ trách (Chương 7) |
-|:---|:---|:---|:---|:---|:---|
-| 1 | **Phimmasone Khamphouvanh** | **3120224192** | `LuckyXD56` | **Trưởng nhóm** | Biện pháp 1 (Mã CSRF) & Biện pháp 2 (Cookie phiên an toàn) |
-| 2 | Nguyễn Quý Minh Hoàng | 3120224060 | `nguyenquyminhhoang` | Thành viên | Biện pháp 7 (Chống đoán mật khẩu & ghi log bảo mật) |
-| 3 | Lê Nguyễn Gia Nhân | 3120224105 | `Gianhanle999` | Thành viên | Biện pháp 3 (Header bảo mật & Content Security Policy) |
-| 4 | **Silaphet Thit** | **3120224188** | `Silaphet` | **Thành viên** | Biện pháp 5 (Chặn tệp nội bộ Apache qua `.htaccess`) |
-| 5 | Trương Nguyễn Ngọc Phú | 3120224111 | `phutruong317-cloud` | Thành viên | Biện pháp 4 (Cấu hình tệp `.env`) & Biện pháp 6 (Quyền CSDL tối thiểu) |
-
----
-
-## 🛡️ Bảng 1. Bảy biện pháp bảo mật bắt buộc đã triển khai
-
-| TT | Biện pháp, tệp chính | Yêu cầu bắt buộc | Người phụ trách, mã commit |
-|:---|:---|:---|:---|
-| 1 | **Mã CSRF cho mọi form POST và fetch**<br>`inc/csrf.php`, `inc/config.php`, `inc/header.php`, `js/gio-hang.js`, `dang-xuat.php` | `csrfToken()`, `csrfField()`, `csrfHopLe()` sinh bằng `random_bytes(32)`, so khớp `hash_equals()`; `inc/config.php` chặn tập trung mọi POST thiếu mã (trả 403 HTML hoặc JSON cho API); mọi form `method="post"` có `csrfField()`; thẻ `<meta name="csrf-token">` và header `X-CSRF-Token` cho AJAX fetch; Đăng xuất là form POST; không thao tác đổi dữ liệu nào dùng GET. | Phimmasone Khamphouvanh (`8e86b11`) |
-| 2 | **Cookie phiên và phiên an toàn**<br>`inc/config.php`, `inc/xac-thuc.php` | `session.use_strict_mode = 1`; cookie `HttpOnly`, `SameSite=Lax`, `Secure` khi có HTTPS, đặt trước `session_start()`; tự hủy và cấp mã mới sau 30 phút không hoạt động; `dangNhap()` đổi mã phiên (`session_regenerate_id(true)`); `dangXuat()` xóa sạch session và cookie phiên. | Phimmasone Khamphouvanh (`2805259`) |
-| 3 | **Header bảo mật và CSP**<br>`inc/config.php`, `css/*.css`, `js/*.js` | `Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; connect-src 'self' https://api.open-meteo.com; frame-src 'self' https://www.google.com; img-src 'self' data:;`; `X-Content-Type-Options: nosniff`; `Referrer-Policy: strict-origin-when-cross-origin`; xóa bỏ header `X-Powered-By`; loại bỏ toàn bộ inline script/style; Console không vi phạm CSP. | Lê Nguyễn Gia Nhân (`1060bf5`) |
-| 4 | **Cấu hình và bí mật trong tệp `.env`**<br>`.env.example`, `.gitignore`, `composer.json`, `inc/config.php`, `inc/db.php` | Cài đặt `vlucas/phpdotenv` qua Composer; biến `APP_DEBUG`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`; `required(['DB_HOST', 'DB_DATABASE', 'DB_USERNAME'])` báo lỗi khi thiếu; `APP_DEBUG=false` tắt chế độ gỡ lỗi; tệp `.env` được ignore hoàn toàn, không có trong kho và lịch sử Git; chỉ commit `.env.example`. | Trương Nguyễn Ngọc Phú (`0015d20`) |
-| 5 | **Chặn tệp nội bộ trên Apache**<br>`.htaccess`, `uploads/.htaccess` | Root `.htaccess`: `Options -Indexes`, trả 404 cho tệp/thư mục ẩn (`.env`, `.git/`), thư mục nội bộ (`inc/`, `src/`, `vendor/`, `database/`, `logs/`, `storage/`); chặn tải tệp `.sql`, `.log`, `.bak`, `.ini`, `.lock`, `composer.json` (403); `uploads/.htaccess` cấm thực thi script (`.php`, `.phtml`, `.sh`...), cấm liệt kê thư mục, bổ sung `nosniff`. Chú thích trên dòng riêng. | Silaphet Thit (`4de48f7`) |
-| 6 | **Tài khoản CSDL quyền tối thiểu**<br>`database/tai-khoan.sql`, `.env` | Tạo tài khoản `nhom11_app` chỉ có quyền `SELECT, INSERT, UPDATE, DELETE` trên `ltweb_nhom11.*`; website chạy đầy đủ chức năng khi `.env` trỏ về tài khoản này; ngăn chặn các lệnh phá hoại như `DROP TABLE`, `CREATE TABLE` (lỗi MariaDB 1142). | Trương Nguyễn Ngọc Phú (`9e7f9c7`) |
-| 7 | **Chống đoán mật khẩu & ghi log bảo mật**<br>`database/schema.sql`, `inc/xac-thuc.php`, `inc/ham.php`, `dang-nhap.php` | Bảng `dang_nhap_sai`; đếm số lần sai trong 15 phút: quá 5 lần -> HTTP 429 Too Many Requests, khóa tạm 15 phút, trả thông báo chung; `ghiLogBaoMat()` ghi nhận các sự kiện `csrf_sai`, `cam_truy_cap`, `dang_nhap_sai` vào `logs/bao-mat.log` (tuyệt đối không ghi mật khẩu hay mã phiên). | Nguyễn Quý Minh Hoàng (`bba99dc`) |
-
----
-
-## 🛠 Yêu cầu môi trường
-
-- **PHP** phiên bản ≥ 8.1 (bật extension `pdo_mysql`, `fileinfo`, `mbstring`, `session`)
-- **MySQL / MariaDB** (trong XAMPP hoặc Laragon, collation `utf8mb4_unicode_ci`)
-- **Composer** (để cài đặt và autoload `vlucas/phpdotenv`)
-- **Web Server:** PHP built-in server (`php -S`) hoặc Apache (XAMPP / Laragon)
-
----
-
-## 🚀 Hướng dẫn Cài đặt và Chạy
-
-Thực hiện các lệnh sau tại thư mục gốc của dự án:
-
+### 1. Cài đặt phụ thuộc & khởi tạo CSDL
 ```bash
-# 1. Cài đặt các thư viện phụ thuộc (phpdotenv, autoload)
 composer install
-
-# 2. Tạo cơ sở dữ liệu và nạp dữ liệu mẫu
-mysql -u root < database/schema.sql
-mysql -u root ltweb_nhom11 < database/seed.sql
-
-# 3. Tạo tệp cấu hình môi trường từ mẫu
 cp .env.example .env
-# (Trên Windows PowerShell: Copy-Item .env.example .env)
-
-# 4. Khởi động máy chủ cục bộ PHP
-php -S localhost:8000
+php artisan key:generate
+php artisan storage:link
 ```
-Truy cập website tại: [http://localhost:8000](http://localhost:8000)
-
-### Kích hoạt tài khoản quyền tối thiểu (Tùy chọn)
-Để chạy website dưới tài khoản bảo mật `nhom11_app`:
-1. Chạy tệp phân quyền bằng tài khoản root:
+**Nếu chạy với MySQL / MariaDB (Production / XAMPP):**
+1. Nạp tài khoản quyền tối thiểu và CSDL:
    ```bash
-   mysql -u root ltweb_nhom11 < database/tai-khoan.sql
+   mysql -u root -p < database/tai-khoan.sql
    ```
-2. Mở tệp `.env` và cập nhật:
-   ```ini
-   DB_USERNAME=nhom11_app
-   DB_PASSWORD=thay-bang-mat-khau-dai-ngau-nhien
+2. Cấu hình `DB_CONNECTION=mysql`, `DB_DATABASE=ltw19_tro`, `DB_USERNAME=nhom11_app`, `DB_PASSWORD=...` trong `.env`.
+3. Tạo bảng và nạp dữ liệu mẫu (33 phòng trọ, 6 khu trọ, hóa đơn, hợp đồng, sự cố):
+   ```bash
+   php artisan migrate:fresh --seed
    ```
-*Lưu ý: Tệp `.htaccess` chỉ có tác dụng khi chạy trên Apache (htdocs của XAMPP). Máy chủ `php -S` bỏ qua các tệp `.htaccess`.*
 
----
+**Nếu chạy nhanh cục bộ bằng SQLite:** Đặt `DB_CONNECTION=sqlite` trong `.env`, tạo tệp rỗng `database/database.sqlite` và chạy `php artisan migrate:fresh --seed`.
 
-## 🔐 Tài khoản thử nghiệm (Mật khẩu dùng chung: Admin@123)
+### 2. Khởi động máy chủ phát triển
+```bash
+php artisan serve
+```
 
-Dữ liệu tài khoản thử nghiệm được khởi tạo trong database/seed.sql (mật khẩu đã băm an toàn qua password_hash):
-- **admin@sanbongthangloi.vn** / Admin@123: Quản trị viên (vai trò quan_tri — truy cập quan-tri.php).
-- **khach1@sanbongthangloi.vn** / Admin@123: Khách hàng 1 (vai trò khach_hang — đặt sân, giỏ hàng, xem lich-su.php).
-- **khach2@sanbongthangloi.vn** / Admin@123: Khách hàng 2 (vai trò khach_hang).
-- **silaphet@sanbongthangloi.vn** / Admin@123: Tài khoản thành viên Silaphet.
+## 🔐 Tài khoản thử nghiệm (Mật khẩu dùng chung: `123456`)
+- **Admin:** `0900000001`
+- **Chủ trọ 1 (đã duyệt):** `0901111111` · **Chủ trọ 2:** `0901222222` · **Chủ trọ 3 (chờ Admin duyệt):** `0901333333`
+- **Quản lý Khu A:** `0902222222` · **Quản lý Khu B:** `0903333333`
+- **Sinh viên:** `0904444444` (đang thuê P101), `0905555555`, `0906666666`, `0907777777`, `0908888888`
 
----
-
-## 🧪 Kiểm thử bảo mật (Regression Tests)
-
-- Tệp kiểm thử REST Client: `tests/bao-mat.http`
-- Tệp kịch bản kiểm thử curl: `tests/bao-mat.sh`
-- Tệp kịch bản API hệ thống: `api.http`
-- Toàn bộ nhật ký bảo mật được lưu tại: `logs/bao-mat.log`
+## 🔗 Bảng chức năng – URL
+| Chức năng | URL | Quyền truy cập |
+|:---|:---|:---|
+| Tìm phòng trọ + Bản đồ Leaflet | `/` | Công khai |
+| Chi tiết phòng + Đặt lịch xem | `/phong/{id}` | Công khai / Sinh viên |
+| Đăng nhập / Đăng ký / Đổi mật khẩu | `/dang-nhap`, `/dang-ky`, `/doi-mat-khau` | Công khai / Đã đăng nhập |
+| Không gian Sinh viên (Hóa đơn, HĐ, Sự cố, Đánh giá) | `/sinh-vien` | `sinh_vien` |
+| Bảng điều khiển Chủ trọ & Thống kê Chart.js | `/chu-tro` | `chu_tro` |
+| Bảng điều khiển Quản lý khu trọ | `/quan-ly` | `quan_ly`, `chu_tro`, `admin` |
+| Quản lý Phòng & Hợp đồng khu trọ | `/quan-ly/khu-tro/{id}/phong` | Theo khu trọ |
+| Hóa đơn điện nước hằng tháng | `/quan-ly/hoa-don` | Theo khu trọ |
+| Quản lý Lịch hẹn & Sự cố | `/quan-ly/lich-hen`, `/quan-ly/su-co` | Theo khu trọ |
+| In Hợp đồng / Hóa đơn A4 | `/hop-dong/{id}`, `/hoa-don/{id}` | Sinh viên sở hữu / Quản lý khu |
+| Quản trị viên (Duyệt chủ trọ, phòng, Danh mục) | `/quan-tri` | `admin` |
+| REST API JSON | `/api/rooms`, `/api/rooms/{id}`, `/api/appointments`, `/api/invoices/{id}/collect` | Công khai / Xác thực |

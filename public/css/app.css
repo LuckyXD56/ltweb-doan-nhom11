@@ -1,0 +1,138 @@
+:root {
+    --brand-primary: #1d4ed8;
+    --brand-secondary: #0ea5e9;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar-ltw {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0ea5e9 100%);
+    color: #ffffff;
+    border-radius: 1rem;
+}
+
+.hero-stat-box {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    min-width: 110px;
+}
+
+.room-card {
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.room-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+
+.room-thumb {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+    background-color: #e2e8f0;
+}
+
+.gallery-main {
+    height: 360px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+.gallery-thumb {
+    width: 88px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.gallery-thumb:hover {
+    border-color: var(--brand-primary);
+}
+
+.map-box {
+    height: 300px;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #cbd5e1;
+    z-index: 1;
+}
+
+.map-box-sm {
+    height: 240px;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #cbd5e1;
+    z-index: 1;
+}
+
+.chart-wrap {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+.incident-thumb {
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 0.4rem;
+}
+
+.site-footer {
+    margin-top: auto;
+    background-color: #0f172a;
+    color: #cbd5e1;
+}
+
+/* A4 Print Sheet */
+.print-body {
+    background-color: #475569;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.print-sheet {
+    max-width: 210mm;
+    min-height: 285mm;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 18mm 20mm;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    color: #111827;
+    line-height: 1.55;
+}
+
+.sig-space {
+    margin-top: 68px;
+}
+
+@media print {
+    .print-body {
+        background-color: #ffffff;
+        padding: 0;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .print-sheet {
+        box-shadow: none;
+        padding: 8mm;
+        max-width: 100%;
+        min-height: auto;
+    }
+}

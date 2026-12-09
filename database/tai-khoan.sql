@@ -1,10 +1,15 @@
--- database/tai-khoan.sql â€” cháº¡y Má»˜T láº§n báº±ng root (phpMyAdmin â†’ SQL hoáº·c dÃ²ng lá»‡nh)
--- á»¨ng dá»¥ng káº¿t ná»‘i báº±ng nhom11_app: chá»‰ Ä‘á» c, thÃªm, sá»­a, xÃ³a Dá»® LIá»†U (nguyÃªn táº¯c quyá» n tá»‘i thiá»ƒu)
+-- Tạo CSDL và tài khoản quyền tối thiểu cho ứng dụng Laravel LTW19 trên MySQL/MariaDB
+-- Chạy bằng tài khoản root MySQL:
+--   mysql -u root -p < database/tai-khoan.sql
 
-CREATE USER IF NOT EXISTS 'nhom11_app'@'localhost'
-  IDENTIFIED BY 'thay-bang-mat-khau-dai-ngau-nhien';
+CREATE DATABASE IF NOT EXISTS `ltw19_tro`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 
-GRANT SELECT, INSERT, UPDATE, DELETE
-  ON ltweb_nhom11.* TO 'nhom11_app'@'localhost';
+CREATE USER IF NOT EXISTS 'nhom11_app'@'localhost' IDENTIFIED BY 'Nhom11@Ltw19Secure!';
+CREATE USER IF NOT EXISTS 'nhom11_app'@'127.0.0.1' IDENTIFIED BY 'Nhom11@Ltw19Secure!';
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON `ltw19_tro`.* TO 'nhom11_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `ltw19_tro`.* TO 'nhom11_app'@'127.0.0.1';
 
 FLUSH PRIVILEGES;
