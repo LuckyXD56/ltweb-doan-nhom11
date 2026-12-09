@@ -15,6 +15,11 @@ body {
     background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
 }
 
+.navbar-ltw .nav-link {
+    white-space: nowrap;
+    font-size: 0.92rem;
+}
+
 .hero-banner {
     background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #0ea5e9 100%);
     color: #ffffff;

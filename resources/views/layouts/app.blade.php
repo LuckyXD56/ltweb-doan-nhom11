@@ -33,20 +33,20 @@
                         @elseif(in_array(auth()->user()->role, ['chu_tro', 'quan_ly'], true))
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('landlord.dashboard', 'manager.dashboard', 'manager.rooms') ? 'active fw-semibold' : '' }}"
-                                   href="{{ route(auth()->user()->dashboardRoute()) }}">Khu trọ &amp; Thống kê</a>
+                                   href="{{ route(auth()->user()->dashboardRoute()) }}">Khu trọ</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('manager.appointments') ? 'active fw-semibold' : '' }}" href="{{ route('manager.appointments') }}">Lịch hẹn</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('manager.invoices*') ? 'active fw-semibold' : '' }}" href="{{ route('manager.invoices') }}">Hóa đơn điện nước</a>
+                                <a class="nav-link {{ request()->routeIs('manager.invoices*') ? 'active fw-semibold' : '' }}" href="{{ route('manager.invoices') }}">Hóa đơn</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('manager.incidents*') ? 'active fw-semibold' : '' }}" href="{{ route('manager.incidents') }}">Sự cố</a>
                             </li>
                         @elseif(auth()->user()->role === 'admin')
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('admin.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.dashboard') }}">Quản trị hệ thống</a>
+                                <a class="nav-link {{ request()->routeIs('admin.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.dashboard') }}">Quản trị</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('manager.invoices*') ? 'active fw-semibold' : '' }}" href="{{ route('manager.invoices') }}">Hóa đơn</a>
