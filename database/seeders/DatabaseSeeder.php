@@ -220,11 +220,11 @@ class DatabaseSeeder extends Seeder
                 $utilIds = collect($utilities)->pluck('id')->shuffle()->take(3 + ($idx % 3))->all();
                 $room->utilities()->sync($utilIds);
 
-                // Gán ảnh phòng mẫu từ danh sách ảnh SVG có sẵn
+                // Gán ảnh phòng mẫu thực tế
                 $imgIdx = ($idx % 4) + 1;
                 AnhPhong::create([
                     'phong_tro_id' => $room->id,
-                    'image_url' => "images/rooms/room-{$imgIdx}.svg",
+                    'image_url' => "images/rooms/room-{$imgIdx}.jpg",
                     'is_primary' => true,
                 ]);
 

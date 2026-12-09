@@ -1,54 +1,54 @@
 @extends('layouts.app')
 
-@section('title', 'Không gian Sinh viên')
+@section('title', 'Phòng & Hóa đơn của tôi')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
     <div>
         <h1 class="h3 fw-bold mb-1">Không gian Sinh viên</h1>
-        <p class="text-muted mb-0">Theo dõi hóa đơn điện nước hằng tháng, hợp đồng thuê phòng, lịch hẹn và phản ánh sự cố.</p>
+        <p class="text-secondary mb-0">Theo dõi hóa đơn điện nước hằng tháng, hợp đồng thuê phòng, lịch hẹn và phản ánh sự cố.</p>
     </div>
-    <a href="{{ route('home') }}" class="btn btn-primary btn-sm">🔍 Tìm phòng trọ khác</a>
+    <a href="{{ route('home') }}" class="btn btn-primary btn-sm">Tìm phòng trọ khác</a>
 </div>
 
 <div class="row g-3 mb-4">
     <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm p-3">
-            <div class="text-muted small fw-semibold">Hợp đồng đang thuê</div>
-            <div class="fs-3 fw-bold text-primary">{{ $activeContracts->count() }}</div>
+        <div class="kpi-tile">
+            <div class="text-secondary small fw-semibold">Hợp đồng đang thuê</div>
+            <div class="fs-4 fw-bold">{{ $activeContracts->count() }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm p-3">
-            <div class="text-muted small fw-semibold">Hóa đơn chưa thu</div>
-            <div class="fs-3 fw-bold {{ $unpaidInvoices->count() > 0 ? 'text-danger' : 'text-success' }}">{{ $unpaidInvoices->count() }}</div>
+        <div class="kpi-tile {{ $unpaidInvoices->count() > 0 ? 'kpi-danger' : 'kpi-success' }}">
+            <div class="text-secondary small fw-semibold">Hóa đơn chưa thu</div>
+            <div class="fs-4 fw-bold">{{ $unpaidInvoices->count() }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm p-3">
-            <div class="text-muted small fw-semibold">Tổng tiền chưa thanh toán</div>
-            <div class="fs-4 fw-bold text-warning">{{ \App\Support\VietnameseHelper::money($unpaidInvoices->sum('total_amount')) }}</div>
+        <div class="kpi-tile kpi-warn">
+            <div class="text-secondary small fw-semibold">Tổng tiền chưa thanh toán</div>
+            <div class="fs-5 fw-bold">{{ \App\Support\VietnameseHelper::money($unpaidInvoices->sum('total_amount')) }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
-        <div class="card border-0 shadow-sm p-3">
-            <div class="text-muted small fw-semibold">Phản ánh sự cố</div>
-            <div class="fs-3 fw-bold">{{ $incidents->count() }}</div>
+        <div class="kpi-tile">
+            <div class="text-secondary small fw-semibold">Phản ánh sự cố</div>
+            <div class="fs-4 fw-bold">{{ $incidents->count() }}</div>
         </div>
     </div>
 </div>
 
-<div class="card border-0 shadow-sm">
-    <div class="card-header bg-white">
+<div class="panel-flat">
+    <div class="card-header bg-white border-bottom px-3 pt-2">
         <ul class="nav nav-tabs card-header-tabs" role="tablist">
-            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#sv-invoices" type="button">🧾 Hóa đơn ({{ $invoices->count() }})</button></li>
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-contracts" type="button">📄 Hợp đồng ({{ $contracts->count() }})</button></li>
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-appointments" type="button">📅 Lịch hẹn ({{ $appointments->count() }})</button></li>
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-incidents" type="button">🛠️ Sự cố ({{ $incidents->count() }})</button></li>
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-reviews" type="button">⭐ Đánh giá khu trọ</button></li>
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#sv-invoices" type="button">Hóa đơn ({{ $invoices->count() }})</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-contracts" type="button">Hợp đồng ({{ $contracts->count() }})</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-appointments" type="button">Lịch hẹn ({{ $appointments->count() }})</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-incidents" type="button">Báo sự cố ({{ $incidents->count() }})</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-reviews" type="button">Đánh giá khu trọ</button></li>
         </ul>
     </div>
-    <div class="card-body tab-content">
+    <div class="p-3 tab-content">
         <div class="tab-pane fade show active" id="sv-invoices">
             @if($invoices->isEmpty())
                 <p class="text-muted mb-0">Bạn chưa có hóa đơn điện nước nào.</p>
@@ -80,14 +80,14 @@
                                     <td class="text-danger fw-bold">{{ \App\Support\VietnameseHelper::money($inv->total_amount) }}</td>
                                     <td>
                                         @if($inv->status === 'da_thu')
-                                            <span class="badge bg-success">Đã thanh toán</span>
+                                            <span class="badge text-bg-success">Đã thanh toán</span>
                                         @else
-                                            <span class="badge bg-danger">Chưa thu</span>
+                                            <span class="badge text-bg-danger">Chưa thu</span>
                                         @endif
                                     </td>
                                     <td>
                                         <div class="d-flex flex-wrap gap-1">
-                                            <a href="{{ route('invoices.show', $inv->id) }}" target="_blank" class="btn btn-outline-primary btn-sm">🖨️ In / Xem</a>
+                                            <a href="{{ route('invoices.show', $inv->id) }}" target="_blank" class="btn btn-outline-primary btn-sm">Xem / In</a>
                                             @if($inv->status === 'chua_thu' && $vnpayConfigured)
                                                 <form method="POST" action="{{ route('vnpay.create', $inv->id) }}">
                                                     @csrf
@@ -128,12 +128,12 @@
                                     <td>{{ \App\Support\VietnameseHelper::money($con->monthly_rent) }}</td>
                                     <td>{{ \App\Support\VietnameseHelper::money($con->deposit) }}</td>
                                     <td>
-                                        <span class="badge {{ $con->status === 'active' ? 'bg-success' : 'bg-secondary' }}">
+                                        <span class="badge {{ $con->status === 'active' ? 'text-bg-success' : 'text-bg-secondary' }}">
                                             {{ $con->status === 'active' ? 'Đang hiệu lực' : 'Đã kết thúc' }}
                                         </span>
                                     </td>
                                     <td>
-                                        <a href="{{ route('contracts.show', $con->id) }}" target="_blank" class="btn btn-primary btn-sm">🖨️ Xem hợp đồng</a>
+                                        <a href="{{ route('contracts.show', $con->id) }}" target="_blank" class="btn btn-primary btn-sm">Xem hợp đồng</a>
                                     </td>
                                 </tr>
                             @endforeach
@@ -165,10 +165,10 @@
                                     <td>{{ $a->appointment_date->format('d/m/Y') }} {{ $a->appointment_time }}</td>
                                     <td>{{ $a->note ?: '—' }}</td>
                                     <td>
-                                        @if($a->status === 'cho_duyet')<span class="badge bg-warning text-dark">Chờ duyệt</span>
-                                        @elseif($a->status === 'da_duyet')<span class="badge bg-success">Đã duyệt</span>
-                                        @elseif($a->status === 'hoan_thanh')<span class="badge bg-info text-dark">Đã xem</span>
-                                        @else<span class="badge bg-danger">Đã hủy</span>
+                                        @if($a->status === 'cho_duyet')<span class="badge text-bg-warning">Chờ duyệt</span>
+                                        @elseif($a->status === 'da_duyet')<span class="badge text-bg-success">Đã duyệt</span>
+                                        @elseif($a->status === 'hoan_thanh')<span class="badge text-bg-info">Đã xem</span>
+                                        @else<span class="badge text-bg-danger">Đã hủy</span>
                                         @endif
                                     </td>
                                     <td>
@@ -194,7 +194,7 @@
                 <div class="col-lg-5">
                     <h2 class="h6 fw-bold mb-3">Gửi báo sự cố kèm ảnh</h2>
                     @if($activeContracts->isEmpty())
-                        <div class="alert alert-info mb-0">Bạn cần có hợp đồng đang thuê để gửi yêu cầu sửa chữa.</div>
+                        <div class="alert alert-secondary mb-0">Bạn cần có hợp đồng đang thuê để gửi yêu cầu sửa chữa.</div>
                     @else
                         <form method="POST" action="{{ route('student.incidents.store') }}" enctype="multipart/form-data" class="needs-validation" novalidate>
                             @csrf
@@ -236,12 +236,12 @@
                             <div class="d-flex justify-content-between align-items-start gap-2">
                                 <div>
                                     <strong>{{ $inc->title }}</strong>
-                                    <span class="badge {{ $inc->priority === 'khan_cap' ? 'bg-danger' : 'bg-secondary' }} ms-1">{{ $inc->priority === 'khan_cap' ? 'Khẩn cấp' : 'Bình thường' }}</span>
+                                    <span class="badge {{ $inc->priority === 'khan_cap' ? 'text-bg-danger' : 'text-bg-secondary' }} ms-1">{{ $inc->priority === 'khan_cap' ? 'Khẩn cấp' : 'Bình thường' }}</span>
                                     <div class="small text-muted">{{ $inc->room->room_name }} · {{ $inc->motel->name }}</div>
                                 </div>
-                                @if($inc->status === 'hoan_thanh')<span class="badge bg-success">Hoàn thành</span>
-                                @elseif($inc->status === 'dang_xu_ly')<span class="badge bg-info text-dark">Đang xử lý</span>
-                                @else<span class="badge bg-warning text-dark">Chờ xử lý</span>
+                                @if($inc->status === 'hoan_thanh')<span class="badge text-bg-success">Hoàn thành</span>
+                                @elseif($inc->status === 'dang_xu_ly')<span class="badge text-bg-info">Đang xử lý</span>
+                                @else<span class="badge text-bg-warning">Chờ xử lý</span>
                                 @endif
                             </div>
                             <p class="small mb-1 mt-2">{{ $inc->description }}</p>
@@ -279,11 +279,11 @@
                     <div class="col-md-3">
                         <label for="revStar" class="form-label small fw-semibold">Số sao</label>
                         <select id="revStar" name="rating" class="form-select form-select-sm">
-                            <option value="5">5 sao - Rất tốt</option>
-                            <option value="4">4 sao - Tốt</option>
-                            <option value="3">3 sao - Bình thường</option>
-                            <option value="2">2 sao - Kém</option>
-                            <option value="1">1 sao - Rất kém</option>
+                            <option value="5">5 điểm - Rất tốt</option>
+                            <option value="4">4 điểm - Tốt</option>
+                            <option value="3">3 điểm - Bình thường</option>
+                            <option value="2">2 điểm - Kém</option>
+                            <option value="1">1 điểm - Rất kém</option>
                         </select>
                     </div>
                     <div class="col-md-12">
@@ -291,7 +291,7 @@
                         <textarea id="revComment" name="comment" class="form-control form-control-sm" rows="2" placeholder="Chia sẻ trải nghiệm về an ninh, điện nước, quản lý..."></textarea>
                     </div>
                     <div class="col-12">
-                        <button type="submit" class="btn btn-success btn-sm">Gửi đánh giá</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Gửi đánh giá</button>
                     </div>
                 </form>
             @endif

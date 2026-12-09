@@ -4,74 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Trọ Sinh Viên LTW19')</title>
+    <title>@yield('title', 'Trọ Sinh Viên Đà Nẵng')</title>
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 <header>
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-ltw shadow-sm" aria-label="Điều hướng chính">
+    <nav class="navbar navbar-expand-lg navbar-light navbar-site" aria-label="Điều hướng chính">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('home') }}">
-                🏠 Trọ Sinh Viên <span class="badge bg-light text-primary ms-1">LTW19</span>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
+                <span>Trọ Sinh Viên</span>
+                <span class="badge text-bg-light border text-secondary fw-normal">Đà Nẵng</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                     aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu điều hướng">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('home', 'rooms.show') ? 'active fw-semibold' : '' }}" href="{{ route('home') }}">Tìm phòng</a>
+                        <a class="nav-link {{ request()->routeIs('home', 'rooms.show') ? 'active' : '' }}" href="{{ route('home') }}">Tìm phòng</a>
                     </li>
                     @auth
                         @if(auth()->user()->role === 'sinh_vien')
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('student.*') ? 'active fw-semibold' : '' }}" href="{{ route('student.dashboard') }}">Phòng &amp; Hóa đơn của tôi</a>
+                                <a class="nav-link {{ request()->routeIs('student.*') ? 'active' : '' }}" href="{{ route('student.dashboard') }}">Phòng &amp; Hóa đơn</a>
                             </li>
                         @elseif(in_array(auth()->user()->role, ['chu_tro', 'quan_ly'], true))
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('landlord.dashboard', 'manager.dashboard', 'manager.rooms') ? 'active fw-semibold' : '' }}"
+                                <a class="nav-link {{ request()->routeIs('landlord.dashboard', 'manager.dashboard', 'manager.rooms') ? 'active' : '' }}"
                                    href="{{ route(auth()->user()->dashboardRoute()) }}">Khu trọ</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('manager.appointments') ? 'active fw-semibold' : '' }}" href="{{ route('manager.appointments') }}">Lịch hẹn</a>
+                                <a class="nav-link {{ request()->routeIs('manager.appointments') ? 'active' : '' }}" href="{{ route('manager.appointments') }}">Lịch hẹn</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('manager.invoices*') ? 'active fw-semibold' : '' }}" href="{{ route('manager.invoices') }}">Hóa đơn</a>
+                                <a class="nav-link {{ request()->routeIs('manager.invoices*') ? 'active' : '' }}" href="{{ route('manager.invoices') }}">Hóa đơn</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('manager.incidents*') ? 'active fw-semibold' : '' }}" href="{{ route('manager.incidents') }}">Sự cố</a>
+                                <a class="nav-link {{ request()->routeIs('manager.incidents*') ? 'active' : '' }}" href="{{ route('manager.incidents') }}">Sự cố</a>
                             </li>
                         @elseif(auth()->user()->role === 'admin')
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('admin.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.dashboard') }}">Quản trị</a>
+                                <a class="nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Quản trị</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('manager.invoices*') ? 'active fw-semibold' : '' }}" href="{{ route('manager.invoices') }}">Hóa đơn</a>
+                                <a class="nav-link {{ request()->routeIs('manager.invoices*') ? 'active' : '' }}" href="{{ route('manager.invoices') }}">Hóa đơn</a>
                             </li>
                         @endif
                     @endauth
                 </ul>
-                <div class="d-flex align-items-center gap-2 flex-wrap">
+                <div class="d-flex align-items-center gap-2 flex-wrap flex-lg-nowrap text-nowrap ms-lg-3">
                     @auth
-                        <span class="badge bg-success">{{ auth()->user()->roleLabel() }}</span>
-                        <span class="text-white small fw-semibold">{{ auth()->user()->fullname }}</span>
-                        <a href="{{ route('password.form') }}" class="btn btn-outline-light btn-sm">Đổi mật khẩu</a>
+                        @php
+                            $u = auth()->user();
+                            $displayName = str_contains($u->fullname, '(') ? $u->fullname : ($u->fullname . ' · ' . $u->roleLabel());
+                        @endphp
+                        <span class="small text-secondary">{{ $displayName }}</span>
+                        <a href="{{ route('password.form') }}" class="btn btn-outline-secondary btn-sm">Đổi mật khẩu</a>
                         <form method="POST" action="{{ route('logout') }}" class="d-inline">
                             @csrf
-                            <button type="submit" class="btn btn-light btn-sm text-primary fw-semibold">Đăng xuất</button>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Đăng xuất</button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">Đăng nhập</a>
-                        <a href="{{ route('register') }}" class="btn btn-success btn-sm fw-semibold">Đăng ký</a>
+                        <a href="{{ route('login') }}" class="btn btn-outline-secondary btn-sm">Đăng nhập</a>
+                        <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Đăng ký</a>
                     @endauth
                 </div>
             </div>
         </div>
     </nav>
 </header>
+
+@yield('top_strip')
 
 <main class="container py-4 flex-grow-1">
     @if(session('success'))
@@ -103,8 +109,8 @@
 
 <footer class="site-footer py-3 mt-5">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
-        <div><strong>🏠 Trọ Sinh Viên — LTW19</strong> · Nhóm W11 (Laravel MVC + MySQL + Bootstrap 5)</div>
-        <div class="text-secondary">Hai phân hệ trên cùng dữ liệu · Hóa đơn điện nước hằng tháng · Phân quyền theo khu trọ</div>
+        <div><strong>Trọ Sinh Viên</strong> · Hệ thống tìm phòng trọ và quản lý nhà trọ (LTW19 — Nhóm W11)</div>
+        <div>Khu vực Đà Nẵng · Quanh ĐH Sư phạm – ĐH Đà Nẵng</div>
     </div>
 </footer>
 

@@ -30,7 +30,7 @@ class Ltw19Test extends TestCase
         $res->assertOk();
         $res->assertHeader('X-Content-Type-Options', 'nosniff');
         $res->assertHeader('Content-Security-Policy');
-        $res->assertSee('Tìm Phòng Trọ Sinh Viên Quanh Trường');
+        $res->assertSee('Cho thuê phòng trọ sinh viên tại Đà Nẵng');
 
         // Unaccented search matches Tôn Đức Thắng
         $resSearch = $this->get('/?q=ton+duc+thang');

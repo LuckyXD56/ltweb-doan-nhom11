@@ -16,7 +16,7 @@
     @endphp
     <div class="container mb-3 d-flex justify-content-between no-print">
         <a href="{{ $backUrl }}" class="btn btn-light btn-sm">← Quay lại</a>
-        <button type="button" class="btn btn-success btn-sm js-print-btn">🖨️ In / Lưu PDF Hóa đơn</button>
+        <button type="button" class="btn btn-primary btn-sm js-print-btn">In / Lưu PDF Hóa đơn</button>
     </div>
 
     <div class="print-sheet">
