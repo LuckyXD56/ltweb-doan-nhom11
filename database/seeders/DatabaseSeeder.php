@@ -220,12 +220,22 @@ class DatabaseSeeder extends Seeder
                 $utilIds = collect($utilities)->pluck('id')->shuffle()->take(3 + ($idx % 3))->all();
                 $room->utilities()->sync($utilIds);
 
-                // Gán ảnh phòng mẫu thực tế
-                $imgIdx = ($idx % 4) + 1;
+                // Gán ảnh phòng thực tế (15 ảnh phòng trọ + 2 ảnh phụ cho trang chi tiết)
+                $imgIdx = ($idx % 15) + 1;
                 AnhPhong::create([
                     'phong_tro_id' => $room->id,
                     'image_url' => "images/rooms/room-{$imgIdx}.jpg",
                     'is_primary' => true,
+                ]);
+                AnhPhong::create([
+                    'phong_tro_id' => $room->id,
+                    'image_url' => 'images/rooms/room-' . ((($idx + 4) % 15) + 1) . '.jpg',
+                    'is_primary' => false,
+                ]);
+                AnhPhong::create([
+                    'phong_tro_id' => $room->id,
+                    'image_url' => 'images/rooms/room-' . ((($idx + 9) % 15) + 1) . '.jpg',
+                    'is_primary' => false,
                 ]);
 
                 $rooms[] = $room;
@@ -250,6 +260,11 @@ class DatabaseSeeder extends Seeder
             'is_approved' => false,
         ]);
         $pendingRoom->utilities()->sync([$utilities[0]->id, $utilities[1]->id, $utilities[3]->id]);
+        AnhPhong::create([
+            'phong_tro_id' => $pendingRoom->id,
+            'image_url' => 'images/rooms/room-15.jpg',
+            'is_primary' => true,
+        ]);
 
         // 6. Hợp đồng thuê phòng (4 hợp đồng đang active + 1 đã kết thúc)
         $contractTargets = [
