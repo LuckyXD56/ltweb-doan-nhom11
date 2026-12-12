@@ -220,8 +220,8 @@ class DatabaseSeeder extends Seeder
                 $utilIds = collect($utilities)->pluck('id')->shuffle()->take(3 + ($idx % 3))->all();
                 $room->utilities()->sync($utilIds);
 
-                // Gán ảnh phòng thực tế (15 ảnh phòng trọ + 2 ảnh phụ cho trang chi tiết)
-                $imgIdx = ($idx % 15) + 1;
+                // Gán ảnh phòng thực tế (23 ảnh phòng trọ khác nhau + 2 ảnh phụ cho trang chi tiết)
+                $imgIdx = ($idx % 23) + 1;
                 AnhPhong::create([
                     'phong_tro_id' => $room->id,
                     'image_url' => "images/rooms/room-{$imgIdx}.jpg",
@@ -229,12 +229,12 @@ class DatabaseSeeder extends Seeder
                 ]);
                 AnhPhong::create([
                     'phong_tro_id' => $room->id,
-                    'image_url' => 'images/rooms/room-' . ((($idx + 4) % 15) + 1) . '.jpg',
+                    'image_url' => 'images/rooms/room-' . ((($idx + 7) % 23) + 1) . '.jpg',
                     'is_primary' => false,
                 ]);
                 AnhPhong::create([
                     'phong_tro_id' => $room->id,
-                    'image_url' => 'images/rooms/room-' . ((($idx + 9) % 15) + 1) . '.jpg',
+                    'image_url' => 'images/rooms/room-' . ((($idx + 14) % 23) + 1) . '.jpg',
                     'is_primary' => false,
                 ]);
 
