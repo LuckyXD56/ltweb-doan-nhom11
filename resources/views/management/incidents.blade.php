@@ -3,17 +3,17 @@
 @section('title', 'Quản lý Sự cố & Sửa chữa')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-header-warm d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
         <h1 class="h3 fw-bold mb-1">Sự cố &amp; Yêu cầu sửa chữa</h1>
-        <p class="text-secondary mb-0">Cập nhật tiến độ xử lý phản ánh của sinh viên theo khu trọ bạn phụ trách.</p>
+        <p class="text-secondary small mb-0">Cập nhật tiến độ xử lý phản ánh của sinh viên theo khu trọ bạn phụ trách.</p>
     </div>
     <a href="{{ route(auth()->user()->dashboardRoute()) }}" class="btn btn-outline-secondary btn-sm">← Quay lại</a>
 </div>
 
-<div class="panel-flat p-3">
+<div class="panel-warm p-4">
     @if($incidents->isEmpty())
-        <p class="text-muted mb-0">Chưa có phản ánh sự cố nào.</p>
+        <p class="text-secondary mb-0">Chưa có phản ánh sự cố nào.</p>
     @else
         <div class="table-responsive">
             <table class="table table-hover align-middle">
@@ -31,7 +31,7 @@
                         <tr>
                             <td>
                                 <strong>{{ $inc->room->room_name }}</strong> · {{ $inc->motel->name }}<br>
-                                <small class="text-muted">{{ $inc->student->fullname }} ({{ $inc->student->phone }})</small>
+                                <small class="text-secondary">{{ $inc->student->fullname }} ({{ $inc->student->phone }})</small>
                             </td>
                             <td>
                                 <strong>{{ $inc->title }}</strong>
@@ -43,19 +43,19 @@
                                 @endif
                             </td>
                             <td>
-                                <span class="badge {{ $inc->priority === 'khan_cap' ? 'text-bg-danger' : 'text-bg-secondary' }}">
+                                <span class="badge rounded-pill px-2 py-1 {{ $inc->priority === 'khan_cap' ? 'badge-terra' : 'badge-sand' }}">
                                     {{ $inc->priority === 'khan_cap' ? 'Khẩn cấp' : 'Bình thường' }}
                                 </span>
                             </td>
                             <td>
-                                @if($inc->status === 'hoan_thanh')<span class="badge text-bg-success">Hoàn thành</span>
-                                @elseif($inc->status === 'dang_xu_ly')<span class="badge text-bg-info">Đang xử lý</span>
-                                @else<span class="badge text-bg-warning">Chờ xử lý</span>
+                                @if($inc->status === 'hoan_thanh')<span class="badge badge-sage rounded-pill px-2 py-1">Hoàn thành</span>
+                                @elseif($inc->status === 'dang_xu_ly')<span class="badge badge-sand rounded-pill px-2 py-1">Đang xử lý</span>
+                                @else<span class="badge badge-terra rounded-pill px-2 py-1">Chờ xử lý</span>
                                 @endif
                             </td>
                             <td>
                                 @if($inc->status === 'hoan_thanh')
-                                    <span class="small text-muted">{{ $inc->manager_note ?: 'Đã hoàn tất' }}</span>
+                                    <span class="small text-secondary">{{ $inc->manager_note ?: 'Đã hoàn tất' }}</span>
                                 @else
                                     <form method="POST" action="{{ route('manager.incidents.update', $inc->id) }}" class="d-flex flex-column gap-1">
                                         @csrf

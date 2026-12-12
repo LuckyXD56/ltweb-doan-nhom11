@@ -3,10 +3,10 @@
 @section('title', 'Quản lý Khu trọ')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+<div class="page-header-warm d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
     <div>
         <h1 class="h3 fw-bold mb-1">Bảng điều khiển {{ $user->roleLabel() }}</h1>
-        <p class="text-secondary mb-0">Phân quyền theo khu trọ — chỉ hiển thị khu trọ thuộc quyền quản lý của bạn.</p>
+        <p class="text-secondary small mb-0">Phân quyền theo khu trọ — chỉ hiển thị khu trọ thuộc quyền quản lý của bạn.</p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
         <a href="{{ route('manager.appointments') }}" class="btn btn-outline-secondary btn-sm">Lịch hẹn ({{ $pendingAppointments }} chờ duyệt)</a>
@@ -23,38 +23,38 @@
 <div class="row g-3 mb-4">
     <div class="col-6 col-lg-3">
         <div class="kpi-tile">
-            <div class="text-secondary small fw-semibold">Khu trọ phụ trách</div>
+            <div class="text-secondary small fw-semibold mb-1">Khu trọ phụ trách</div>
             <div class="fs-4 fw-bold">{{ $motels->count() }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="kpi-tile">
-            <div class="text-secondary small fw-semibold">Phòng trống / Tổng phòng</div>
+            <div class="text-secondary small fw-semibold mb-1">Phòng trống / Tổng phòng</div>
             <div class="fs-4 fw-bold">{{ $vacantRooms }} / {{ $totalRooms }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="kpi-tile kpi-success">
-            <div class="text-secondary small fw-semibold">Doanh thu đã thu</div>
+            <div class="text-secondary small fw-semibold mb-1">Doanh thu đã thu</div>
             <div class="fs-5 fw-bold text-success">{{ \App\Support\VietnameseHelper::money($paidRevenue) }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="kpi-tile kpi-danger">
-            <div class="text-secondary small fw-semibold">Công nợ chưa thu</div>
-            <div class="fs-5 fw-bold text-danger">{{ \App\Support\VietnameseHelper::money($unpaidRevenue) }}</div>
+            <div class="text-secondary small fw-semibold mb-1">Công nợ chưa thu</div>
+            <div class="fs-5 fw-bold room-price-text">{{ \App\Support\VietnameseHelper::money($unpaidRevenue) }}</div>
         </div>
     </div>
 </div>
 
-<div class="panel-flat p-3 mb-4">
+<div class="panel-warm p-4 mb-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h2 class="h5 fw-bold mb-0">Thống kê doanh thu theo tháng</h2>
         <form method="GET" action="{{ route($user->role === 'chu_tro' ? 'landlord.dashboard' : 'manager.dashboard') }}" class="d-flex gap-2 align-items-center flex-wrap">
             <label for="fFrom" class="small text-secondary">Từ</label>
-            <input type="date" id="fFrom" name="from_date" value="{{ $fromDate }}" class="form-control form-control-sm">
+            <input type="date" id="fFrom" name="from_date" value="{{ $fromDate }}" class="form-control form-control-sm w-auto">
             <label for="fTo" class="small text-secondary">Đến</label>
-            <input type="date" id="fTo" name="to_date" value="{{ $toDate }}" class="form-control form-control-sm">
+            <input type="date" id="fTo" name="to_date" value="{{ $toDate }}" class="form-control form-control-sm w-auto">
             <button type="submit" class="btn btn-primary btn-sm">Lọc</button>
         </form>
     </div>
@@ -65,7 +65,7 @@
 
 <div class="row g-4">
     <div class="col-lg-5">
-        <div class="panel-flat p-3 mb-4">
+        <div class="panel-warm p-4 mb-4">
             <h2 class="h5 fw-bold mb-3">Thêm khu trọ mới</h2>
             <form method="POST" action="{{ route('manager.motels.store') }}" class="needs-validation" novalidate>
                 @csrf
@@ -117,7 +117,7 @@
         </div>
 
         @if($user->role === 'chu_tro')
-            <div class="panel-flat p-3">
+            <div class="panel-warm p-4">
                 <h2 class="h5 fw-bold mb-3">Tạo tài khoản Quản lý</h2>
                 <form method="POST" action="{{ route('landlord.managers.store') }}" class="needs-validation" novalidate>
                     @csrf
@@ -144,7 +144,7 @@
                             <li class="list-group-item d-flex justify-content-between align-items-center px-0">
                                 <div>
                                     <strong>{{ $mg->fullname }}</strong> ({{ $mg->phone }})<br>
-                                    <small class="text-muted">{{ $mg->managed_motels_count }} khu trọ</small>
+                                    <small class="text-secondary">{{ $mg->managed_motels_count }} khu trọ</small>
                                 </div>
                                 <form method="POST" action="{{ route('landlord.managers.toggle', $mg->id) }}">
                                     @csrf
@@ -161,17 +161,17 @@
     </div>
 
     <div class="col-lg-7">
-        <div class="panel-flat p-3">
+        <div class="panel-warm p-4">
             <h2 class="h5 fw-bold mb-3">Danh sách Khu trọ được phân quyền</h2>
             @forelse($motels as $m)
-                <div class="border rounded p-3 mb-3">
+                <div class="panel-soft-sand p-3 mb-3">
                     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                         <div>
                             <h3 class="h6 fw-bold mb-1">{{ $m->name }}</h3>
                             <p class="small text-secondary mb-1">{{ $m->address }}, {{ $m->area->name }} · Cách trường {{ $m->distance_to_school_km }} km</p>
-                            <p class="small text-muted mb-0">{{ $m->description }}</p>
+                            <p class="small text-secondary mb-0">{{ $m->description }}</p>
                         </div>
-                        <span class="tag-muted">{{ $m->vacant_rooms }} trống / {{ $m->total_rooms }} phòng</span>
+                        <span class="badge-sage rounded-pill px-2 py-1 small">{{ $m->vacant_rooms }} trống / {{ $m->total_rooms }} phòng</span>
                     </div>
 
                     @if($user->role === 'chu_tro')
@@ -202,7 +202,7 @@
                     </div>
                 </div>
             @empty
-                <p class="text-muted mb-0">Chưa có khu trọ nào thuộc quyền bạn.</p>
+                <p class="text-secondary mb-0">Chưa có khu trọ nào thuộc quyền bạn.</p>
             @endforelse
         </div>
     </div>

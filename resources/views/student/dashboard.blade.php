@@ -3,10 +3,10 @@
 @section('title', 'Phòng & Hóa đơn của tôi')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+<div class="page-header-warm d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
     <div>
         <h1 class="h3 fw-bold mb-1">Không gian Sinh viên</h1>
-        <p class="text-secondary mb-0">Theo dõi hóa đơn điện nước hằng tháng, hợp đồng thuê phòng, lịch hẹn và phản ánh sự cố.</p>
+        <p class="text-secondary small mb-0">Theo dõi hóa đơn điện nước hằng tháng, hợp đồng thuê phòng, lịch hẹn và phản ánh sự cố.</p>
     </div>
     <a href="{{ route('home') }}" class="btn btn-primary btn-sm">Tìm phòng trọ khác</a>
 </div>
@@ -14,33 +14,33 @@
 <div class="row g-3 mb-4">
     <div class="col-6 col-lg-3">
         <div class="kpi-tile">
-            <div class="text-secondary small fw-semibold">Hợp đồng đang thuê</div>
+            <div class="text-secondary small fw-semibold mb-1">Hợp đồng đang thuê</div>
             <div class="fs-4 fw-bold">{{ $activeContracts->count() }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="kpi-tile {{ $unpaidInvoices->count() > 0 ? 'kpi-danger' : 'kpi-success' }}">
-            <div class="text-secondary small fw-semibold">Hóa đơn chưa thu</div>
+            <div class="text-secondary small fw-semibold mb-1">Hóa đơn chưa thu</div>
             <div class="fs-4 fw-bold">{{ $unpaidInvoices->count() }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="kpi-tile kpi-warn">
-            <div class="text-secondary small fw-semibold">Tổng tiền chưa thanh toán</div>
-            <div class="fs-5 fw-bold">{{ \App\Support\VietnameseHelper::money($unpaidInvoices->sum('total_amount')) }}</div>
+            <div class="text-secondary small fw-semibold mb-1">Tổng tiền chưa thanh toán</div>
+            <div class="fs-5 fw-bold room-price-text">{{ \App\Support\VietnameseHelper::money($unpaidInvoices->sum('total_amount')) }}</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
         <div class="kpi-tile">
-            <div class="text-secondary small fw-semibold">Phản ánh sự cố</div>
+            <div class="text-secondary small fw-semibold mb-1">Phản ánh sự cố</div>
             <div class="fs-4 fw-bold">{{ $incidents->count() }}</div>
         </div>
     </div>
 </div>
 
-<div class="panel-flat">
-    <div class="card-header bg-white border-bottom px-3 pt-2">
-        <ul class="nav nav-tabs card-header-tabs" role="tablist">
+<div class="panel-warm overflow-hidden">
+    <div class="px-3 pt-2 bg-white">
+        <ul class="nav nav-tabs nav-tabs-warm" role="tablist">
             <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#sv-invoices" type="button">Hóa đơn ({{ $invoices->count() }})</button></li>
             <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-contracts" type="button">Hợp đồng ({{ $contracts->count() }})</button></li>
             <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-appointments" type="button">Lịch hẹn ({{ $appointments->count() }})</button></li>
@@ -48,10 +48,10 @@
             <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sv-reviews" type="button">Đánh giá khu trọ</button></li>
         </ul>
     </div>
-    <div class="p-3 tab-content">
+    <div class="p-4 tab-content">
         <div class="tab-pane fade show active" id="sv-invoices">
             @if($invoices->isEmpty())
-                <p class="text-muted mb-0">Bạn chưa có hóa đơn điện nước nào.</p>
+                <p class="text-secondary mb-0">Bạn chưa có hóa đơn điện nước nào.</p>
             @else
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
@@ -69,7 +69,7 @@
                             @foreach($invoices as $inv)
                                 <tr>
                                     <td><strong>T{{ $inv->thang }}/{{ $inv->nam }}</strong></td>
-                                    <td><strong>{{ $inv->room->room_name }}</strong><br><small class="text-muted">{{ $inv->motel->name }}</small></td>
+                                    <td><strong>{{ $inv->room->room_name }}</strong><br><small class="text-secondary">{{ $inv->motel->name }}</small></td>
                                     <td>
                                         <ul class="list-unstyled small mb-0">
                                             @foreach($inv->items as $item)
@@ -77,12 +77,12 @@
                                             @endforeach
                                         </ul>
                                     </td>
-                                    <td class="text-danger fw-bold">{{ \App\Support\VietnameseHelper::money($inv->total_amount) }}</td>
+                                    <td class="room-price-text">{{ \App\Support\VietnameseHelper::money($inv->total_amount) }}</td>
                                     <td>
                                         @if($inv->status === 'da_thu')
-                                            <span class="badge text-bg-success">Đã thanh toán</span>
+                                            <span class="badge badge-sage rounded-pill px-2 py-1">Đã thanh toán</span>
                                         @else
-                                            <span class="badge text-bg-danger">Chưa thu</span>
+                                            <span class="badge badge-terra rounded-pill px-2 py-1">Chưa thu</span>
                                         @endif
                                     </td>
                                     <td>
@@ -91,7 +91,7 @@
                                             @if($inv->status === 'chua_thu' && $vnpayConfigured)
                                                 <form method="POST" action="{{ route('vnpay.create', $inv->id) }}">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-success btn-sm">Thanh toán VNPay</button>
+                                                    <button type="submit" class="btn btn-accent btn-sm">Thanh toán VNPay</button>
                                                 </form>
                                             @endif
                                         </div>
@@ -106,7 +106,7 @@
 
         <div class="tab-pane fade" id="sv-contracts">
             @if($contracts->isEmpty())
-                <p class="text-muted mb-0">Chưa có hợp đồng thuê phòng nào.</p>
+                <p class="text-secondary mb-0">Chưa có hợp đồng thuê phòng nào.</p>
             @else
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
@@ -128,7 +128,7 @@
                                     <td>{{ \App\Support\VietnameseHelper::money($con->monthly_rent) }}</td>
                                     <td>{{ \App\Support\VietnameseHelper::money($con->deposit) }}</td>
                                     <td>
-                                        <span class="badge {{ $con->status === 'active' ? 'text-bg-success' : 'text-bg-secondary' }}">
+                                        <span class="badge rounded-pill px-2 py-1 {{ $con->status === 'active' ? 'badge-sage' : 'badge-sand' }}">
                                             {{ $con->status === 'active' ? 'Đang hiệu lực' : 'Đã kết thúc' }}
                                         </span>
                                     </td>
@@ -145,7 +145,7 @@
 
         <div class="tab-pane fade" id="sv-appointments">
             @if($appointments->isEmpty())
-                <p class="text-muted mb-0">Bạn chưa đặt lịch hẹn xem phòng nào.</p>
+                <p class="text-secondary mb-0">Bạn chưa đặt lịch hẹn xem phòng nào.</p>
             @else
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
@@ -161,14 +161,14 @@
                         <tbody>
                             @foreach($appointments as $a)
                                 <tr>
-                                    <td><a href="{{ route('rooms.show', $a->phong_tro_id) }}" class="fw-bold">{{ $a->room->room_name }}</a> — {{ $a->room->motel->name }}</td>
+                                    <td><a href="{{ route('rooms.show', $a->phong_tro_id) }}" class="fw-bold text-decoration-none">{{ $a->room->room_name }}</a> — {{ $a->room->motel->name }}</td>
                                     <td>{{ $a->appointment_date->format('d/m/Y') }} {{ $a->appointment_time }}</td>
                                     <td>{{ $a->note ?: '—' }}</td>
                                     <td>
-                                        @if($a->status === 'cho_duyet')<span class="badge text-bg-warning">Chờ duyệt</span>
-                                        @elseif($a->status === 'da_duyet')<span class="badge text-bg-success">Đã duyệt</span>
-                                        @elseif($a->status === 'hoan_thanh')<span class="badge text-bg-info">Đã xem</span>
-                                        @else<span class="badge text-bg-danger">Đã hủy</span>
+                                        @if($a->status === 'cho_duyet')<span class="badge badge-sand rounded-pill px-2 py-1">Chờ duyệt</span>
+                                        @elseif($a->status === 'da_duyet')<span class="badge badge-sage rounded-pill px-2 py-1">Đã duyệt</span>
+                                        @elseif($a->status === 'hoan_thanh')<span class="badge badge-sage rounded-pill px-2 py-1">Đã xem</span>
+                                        @else<span class="badge badge-terra rounded-pill px-2 py-1">Đã hủy</span>
                                         @endif
                                     </td>
                                     <td>
@@ -178,7 +178,7 @@
                                                 <button type="submit" class="btn btn-outline-danger btn-sm">Hủy lịch</button>
                                             </form>
                                         @else
-                                            <span class="text-muted">—</span>
+                                            <span class="text-secondary">—</span>
                                         @endif
                                     </td>
                                 </tr>
@@ -194,7 +194,7 @@
                 <div class="col-lg-5">
                     <h2 class="h6 fw-bold mb-3">Gửi báo sự cố kèm ảnh</h2>
                     @if($activeContracts->isEmpty())
-                        <div class="alert alert-secondary mb-0">Bạn cần có hợp đồng đang thuê để gửi yêu cầu sửa chữa.</div>
+                        <div class="panel-soft-sand p-3 small text-secondary mb-0">Bạn cần có hợp đồng đang thuê để gửi yêu cầu sửa chữa.</div>
                     @else
                         <form method="POST" action="{{ route('student.incidents.store') }}" enctype="multipart/form-data" class="needs-validation" novalidate>
                             @csrf
@@ -225,23 +225,25 @@
                                 <label for="incImg" class="form-label small fw-semibold">Ảnh minh họa (JPG/PNG/WEBP ≤ 5MB)</label>
                                 <input type="file" id="incImg" name="image" class="form-control form-control-sm" accept="image/*">
                             </div>
-                            <button type="submit" class="btn btn-primary btn-sm w-100">Gửi báo sự cố</button>
+                            <button type="submit" class="btn btn-accent btn-sm w-100">Gửi báo sự cố</button>
                         </form>
                     @endif
                 </div>
                 <div class="col-lg-7">
                     <h2 class="h6 fw-bold mb-3">Lịch sử phản ánh của bạn</h2>
                     @forelse($incidents as $inc)
-                        <div class="border rounded p-3 mb-2">
+                        <div class="panel-soft-sand p-3 mb-2">
                             <div class="d-flex justify-content-between align-items-start gap-2">
                                 <div>
                                     <strong>{{ $inc->title }}</strong>
-                                    <span class="badge {{ $inc->priority === 'khan_cap' ? 'text-bg-danger' : 'text-bg-secondary' }} ms-1">{{ $inc->priority === 'khan_cap' ? 'Khẩn cấp' : 'Bình thường' }}</span>
-                                    <div class="small text-muted">{{ $inc->room->room_name }} · {{ $inc->motel->name }}</div>
+                                    <span class="badge rounded-pill px-2 py-1 ms-1 {{ $inc->priority === 'khan_cap' ? 'badge-terra' : 'badge-sand' }}">
+                                        {{ $inc->priority === 'khan_cap' ? 'Khẩn cấp' : 'Bình thường' }}
+                                    </span>
+                                    <div class="small text-secondary">{{ $inc->room->room_name }} · {{ $inc->motel->name }}</div>
                                 </div>
-                                @if($inc->status === 'hoan_thanh')<span class="badge text-bg-success">Hoàn thành</span>
-                                @elseif($inc->status === 'dang_xu_ly')<span class="badge text-bg-info">Đang xử lý</span>
-                                @else<span class="badge text-bg-warning">Chờ xử lý</span>
+                                @if($inc->status === 'hoan_thanh')<span class="badge badge-sage rounded-pill px-2 py-1">Hoàn thành</span>
+                                @elseif($inc->status === 'dang_xu_ly')<span class="badge badge-sand rounded-pill px-2 py-1">Đang xử lý</span>
+                                @else<span class="badge badge-terra rounded-pill px-2 py-1">Chờ xử lý</span>
                                 @endif
                             </div>
                             <p class="small mb-1 mt-2">{{ $inc->description }}</p>
@@ -251,11 +253,11 @@
                                 </a>
                             @endif
                             @if($inc->manager_note)
-                                <div class="small text-primary mt-2">Phản hồi từ quản lý: {{ $inc->manager_note }}</div>
+                                <div class="small fw-semibold mt-2">Phản hồi từ quản lý: {{ $inc->manager_note }}</div>
                             @endif
                         </div>
                     @empty
-                        <p class="text-muted small">Chưa có phản ánh sự cố nào.</p>
+                        <p class="text-secondary small">Chưa có phản ánh sự cố nào.</p>
                     @endforelse
                 </div>
             </div>
@@ -264,7 +266,7 @@
         <div class="tab-pane fade" id="sv-reviews">
             <h2 class="h6 fw-bold mb-3">Đánh giá khu trọ từ hợp đồng thuê của bạn</h2>
             @if($reviewableContracts->isEmpty())
-                <p class="text-muted small mb-0">Bạn đã đánh giá tất cả khu trọ đã thuê hoặc chưa có hợp đồng nào.</p>
+                <p class="text-secondary small mb-0">Bạn đã đánh giá tất cả khu trọ đã thuê hoặc chưa có hợp đồng nào.</p>
             @else
                 <form method="POST" action="{{ route('student.reviews.store') }}" class="row g-3">
                     @csrf

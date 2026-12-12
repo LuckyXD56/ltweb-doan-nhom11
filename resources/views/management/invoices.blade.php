@@ -3,15 +3,15 @@
 @section('title', 'Hóa đơn điện nước hằng tháng')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+<div class="page-header-warm d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
     <div>
         <h1 class="h3 fw-bold mb-1">Hóa đơn điện nước hằng tháng</h1>
-        <p class="text-secondary mb-0">Ghi chỉ số điện/nước và lập hóa đơn cho cả khu trọ trong một giao dịch. Hóa đơn đã thu tiền sẽ tự động khóa.</p>
+        <p class="text-secondary small mb-0">Ghi chỉ số điện/nước và lập hóa đơn cho cả khu trọ trong một giao dịch. Hóa đơn đã thu tiền sẽ tự động khóa.</p>
     </div>
     <a href="{{ route(auth()->user()->dashboardRoute()) }}" class="btn btn-outline-secondary btn-sm">← Quay lại</a>
 </div>
 
-<div class="panel-flat p-3 mb-4">
+<div class="panel-warm p-3 mb-4">
     <form method="GET" action="{{ route('manager.invoices') }}" class="row g-2 align-items-end">
         <div class="col-md-4">
             <label for="fMotel" class="form-label small fw-semibold">Khu trọ</label>
@@ -40,10 +40,10 @@
     </form>
 </div>
 
-<div class="panel-flat p-3 mb-4">
+<div class="panel-warm p-4 mb-4">
     <h2 class="h5 fw-bold mb-3">Ghi chỉ số &amp; Lập hóa đơn hàng loạt kỳ Tháng {{ $month }}/{{ $year }}</h2>
     @if($activeContracts->isEmpty())
-        <p class="text-muted mb-0">Không có hợp đồng đang hiệu lực trong khu trọ đã chọn.</p>
+        <p class="text-secondary mb-0">Không có hợp đồng đang hiệu lực trong khu trọ đã chọn.</p>
     @else
         <form method="POST" action="{{ route('manager.invoices.batch') }}">
             @csrf
@@ -78,7 +78,7 @@
                                 data-service="{{ $con->service_fee }}">
                                 <td>
                                     <strong>{{ $con->room->room_name }}</strong> · {{ $con->room->motel->name }}<br>
-                                    <span class="text-muted">{{ $con->student->fullname }}</span>
+                                    <span class="text-secondary">{{ $con->student->fullname }}</span>
                                     @if(!$locked)
                                         <input type="hidden" name="rows[{{ $idx }}][hop_dong_id]" value="{{ $con->id }}">
                                     @endif
@@ -89,7 +89,7 @@
                                         <input type="number" name="rows[{{ $idx }}][electric_old]" class="form-control form-control-sm js-e-old" value="{{ $con->prefill_electric_old }}" min="0" {{ $locked ? 'disabled' : '' }}>
                                         <input type="number" name="rows[{{ $idx }}][electric_new]" class="form-control form-control-sm js-e-new" value="{{ $con->prefill_electric_new }}" min="0" {{ $locked ? 'disabled' : '' }}>
                                     </div>
-                                    <div class="text-muted mt-1 js-e-out"></div>
+                                    <div class="text-secondary mt-1 js-e-out"></div>
                                 </td>
                                 <td>
                                     @if($con->water_calc_type === 'theo_nguoi')
@@ -100,7 +100,7 @@
                                             <input type="number" name="rows[{{ $idx }}][water_new]" class="form-control form-control-sm js-w-new" value="{{ $con->prefill_water_new }}" min="0" {{ $locked ? 'disabled' : '' }}>
                                         </div>
                                     @endif
-                                    <div class="text-muted mt-1 js-w-out"></div>
+                                    <div class="text-secondary mt-1 js-w-out"></div>
                                 </td>
                                 <td>{{ \App\Support\VietnameseHelper::money($con->service_fee) }}</td>
                                 <td>
@@ -111,9 +111,9 @@
                                 </td>
                                 <td>
                                     @if($locked)
-                                        <span class="badge text-bg-success">Đã thu (khóa)</span>
+                                        <span class="badge badge-sage rounded-pill px-2 py-1">Đã thu (khóa)</span>
                                     @else
-                                        <strong class="text-danger js-total-out">{{ \App\Support\VietnameseHelper::money($inv?->total_amount ?? 0) }}</strong>
+                                        <strong class="room-price-text js-total-out">{{ \App\Support\VietnameseHelper::money($inv?->total_amount ?? 0) }}</strong>
                                     @endif
                                 </td>
                             </tr>
@@ -126,7 +126,7 @@
     @endif
 </div>
 
-<div class="panel-flat p-3">
+<div class="panel-warm p-4">
     <h2 class="h5 fw-bold mb-3">Lịch sử Hóa đơn ({{ $invoices->total() }})</h2>
     <div class="table-responsive">
         <table class="table table-hover align-middle small">
@@ -144,15 +144,15 @@
                 @foreach($invoices as $inv)
                     <tr>
                         <td><strong>T{{ $inv->thang }}/{{ $inv->nam }}</strong></td>
-                        <td><strong>{{ $inv->room->room_name }}</strong><br><span class="text-muted">{{ $inv->motel->name }}</span></td>
-                        <td>{{ $inv->student->fullname }}<br><span class="text-muted">{{ $inv->student->phone }}</span></td>
-                        <td class="text-danger fw-bold">{{ \App\Support\VietnameseHelper::money($inv->total_amount) }}</td>
+                        <td><strong>{{ $inv->room->room_name }}</strong><br><span class="text-secondary">{{ $inv->motel->name }}</span></td>
+                        <td>{{ $inv->student->fullname }}<br><span class="text-secondary">{{ $inv->student->phone }}</span></td>
+                        <td class="room-price-text">{{ \App\Support\VietnameseHelper::money($inv->total_amount) }}</td>
                         <td>
                             @if($inv->status === 'da_thu')
-                                <span class="badge text-bg-success">Đã thu</span><br>
-                                <span class="text-muted">{{ $inv->paid_at?->format('d/m/Y') }}</span>
+                                <span class="badge badge-sage rounded-pill px-2 py-1">Đã thu</span><br>
+                                <span class="text-secondary">{{ $inv->paid_at?->format('d/m/Y') }}</span>
                             @else
-                                <span class="badge text-bg-danger">Chưa thu</span>
+                                <span class="badge badge-terra rounded-pill px-2 py-1">Chưa thu</span>
                             @endif
                         </td>
                         <td>
@@ -171,7 +171,7 @@
                                     </form>
                                     <form method="POST" action="{{ route('manager.invoices.destroy', $inv->id) }}" data-confirm="Xóa hóa đơn chưa thu này?">
                                         @csrf
-                                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Xóa</button>
                                     </form>
                                 @endif
                             </div>

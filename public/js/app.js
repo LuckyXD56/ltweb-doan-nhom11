@@ -161,13 +161,13 @@
                         {
                             label: 'Đã thu (VNĐ)',
                             data: labels.length ? chartJson.paid : [0],
-                            backgroundColor: 'rgba(16, 185, 129, 0.85)',
+                            backgroundColor: 'rgba(30, 77, 59, 0.85)',
                             borderRadius: 6,
                         },
                         {
                             label: 'Chưa thu (VNĐ)',
                             data: labels.length ? chartJson.unpaid : [0],
-                            backgroundColor: 'rgba(245, 158, 11, 0.85)',
+                            backgroundColor: 'rgba(200, 90, 50, 0.82)',
                             borderRadius: 6,
                         },
                     ],

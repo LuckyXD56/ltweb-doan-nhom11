@@ -10,19 +10,26 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-<header>
+<header class="sticky-top">
     <nav class="navbar navbar-expand-lg navbar-light navbar-site" aria-label="Điều hướng chính">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5L12 3l9 7.5"></path>
+                        <path d="M5 9.5V20h14V9.5"></path>
+                        <path d="M10 20v-5h4v5"></path>
+                    </svg>
+                </span>
                 <span>Trọ Sinh Viên</span>
-                <span class="badge text-bg-light border text-secondary fw-normal">Đà Nẵng</span>
+                <span class="brand-city-pill">Đà Nẵng</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                     aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu điều hướng">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 ms-lg-2">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('home', 'rooms.show') ? 'active' : '' }}" href="{{ route('home') }}">Tìm phòng</a>
                     </li>
@@ -55,13 +62,13 @@
                         @endif
                     @endauth
                 </ul>
-                <div class="d-flex align-items-center gap-2 flex-wrap flex-lg-nowrap text-nowrap ms-lg-3">
+                <div class="d-flex align-items-center gap-2 flex-wrap flex-lg-nowrap text-nowrap ms-lg-2">
                     @auth
                         @php
                             $u = auth()->user();
                             $displayName = str_contains($u->fullname, '(') ? $u->fullname : ($u->fullname . ' · ' . $u->roleLabel());
                         @endphp
-                        <span class="small text-secondary">{{ $displayName }}</span>
+                        <span class="small text-secondary navbar-user-name" title="{{ $displayName }}">{{ $displayName }}</span>
                         <a href="{{ route('password.form') }}" class="btn btn-outline-secondary btn-sm">Đổi mật khẩu</a>
                         <form method="POST" action="{{ route('logout') }}" class="d-inline">
                             @csrf

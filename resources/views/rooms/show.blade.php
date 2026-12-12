@@ -3,7 +3,7 @@
 @section('title', $room->room_name . ' - ' . $room->motel->name)
 
 @section('content')
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+<div class="page-header-warm d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
     <div>
         <nav aria-label="breadcrumb" class="small mb-1">
             <ol class="breadcrumb mb-0">
@@ -20,18 +20,18 @@
     </div>
     <div>
         @if($room->status === 'trong')
-            <span class="badge text-bg-success">Còn trống</span>
+            <span class="badge badge-sage rounded-pill px-3 py-2">Còn trống</span>
         @elseif($room->status === 'da_thue')
-            <span class="badge text-bg-warning">Đã cho thuê</span>
+            <span class="badge badge-terra rounded-pill px-3 py-2">Đã cho thuê</span>
         @else
-            <span class="badge text-bg-secondary">Đang bảo trì</span>
+            <span class="badge badge-sand rounded-pill px-3 py-2">Đang bảo trì</span>
         @endif
     </div>
 </div>
 
 <div class="row g-4">
     <div class="col-lg-7">
-        <div class="panel-flat p-3 mb-4">
+        <div class="panel-warm p-3 mb-4">
             @php
                 $firstImg = $room->images->first() ? asset($room->images->first()->image_url) : asset('images/rooms/room-1.jpg');
             @endphp
@@ -45,16 +45,16 @@
             @endif
         </div>
 
-        <div class="panel-flat p-3 mb-4">
-            <h2 class="h5 fw-bold">Mô tả phòng &amp; Tiện ích</h2>
-            <p class="mb-3">{{ $room->description ?: 'Phòng sạch sẽ, thoáng mát, phù hợp sinh viên.' }}</p>
+        <div class="panel-warm p-4 mb-4">
+            <h2 class="h5 fw-bold mb-2">Không gian &amp; Tiện ích phòng</h2>
+            <p class="mb-3 text-secondary">{{ $room->description ?: 'Phòng sạch sẽ, thoáng mát, phù hợp sinh viên.' }}</p>
             <div class="d-flex flex-wrap gap-2 mb-3">
                 @foreach($room->utilities as $util)
                     <span class="tag-muted">{{ $util->name }}</span>
                 @endforeach
             </div>
-            <hr>
-            <h3 class="h6 fw-bold">Thông tin khu trọ</h3>
+            <hr class="my-3">
+            <h3 class="h6 fw-bold mb-1">Về khu trọ {{ $room->motel->name }}</h3>
             <p class="text-secondary small mb-3">{{ $room->motel->description }}</p>
             @php
                 $singleMarker = [[
@@ -73,56 +73,70 @@
                  data-motels='@json($singleMarker)'></div>
         </div>
 
-        <div class="panel-flat p-3">
+        <div class="panel-warm p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="h5 fw-bold mb-0">Đánh giá từ người thuê</h2>
+                <h2 class="h5 fw-bold mb-0">Đánh giá từ sinh viên đã thuê</h2>
                 @if($avgRating)
-                    <span class="badge text-bg-light border">{{ number_format($avgRating, 1) }} / 5 điểm</span>
+                    <span class="badge-sage rounded-pill px-3 py-1 small">{{ number_format($avgRating, 1) }} / 5 điểm</span>
                 @endif
             </div>
             @forelse($room->motel->reviews as $rev)
-                <div class="border-bottom pb-2 mb-2">
-                    <div class="d-flex justify-content-between">
+                <div class="border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
                         <strong>{{ $rev->student->fullname }}</strong>
-                        <span class="small fw-semibold text-secondary">{{ $rev->rating }}/5</span>
+                        <span class="badge-sand rounded-pill px-2 py-1 small">{{ $rev->rating }}/5 điểm</span>
                     </div>
                     <p class="small text-secondary mb-0">{{ $rev->comment }}</p>
                 </div>
             @empty
-                <p class="text-muted small mb-0">Chưa có đánh giá nào cho khu trọ này.</p>
+                <p class="text-secondary small mb-0">Chưa có đánh giá nào cho khu trọ này.</p>
             @endforelse
         </div>
     </div>
 
     <div class="col-lg-5">
-        <div class="panel-flat p-3 mb-4">
-            <div class="room-price-text fs-4 mb-3">{{ \App\Support\VietnameseHelper::money($room->price) }} / tháng</div>
-            <ul class="list-group list-group-flush mb-0">
-                <li class="list-group-item d-flex justify-content-between px-0"><span>Diện tích</span><strong>{{ $room->area }} m²</strong></li>
-                <li class="list-group-item d-flex justify-content-between px-0"><span>Số người tối đa</span><strong>{{ $room->max_occupants }} người</strong></li>
-                <li class="list-group-item d-flex justify-content-between px-0"><span>Giá điện</span><strong>{{ \App\Support\VietnameseHelper::money($room->electric_price) }} / kWh</strong></li>
-                <li class="list-group-item d-flex justify-content-between px-0">
-                    <span>Giá nước</span>
-                    <strong>{{ \App\Support\VietnameseHelper::money($room->water_price) }} / {{ $room->water_calc_type === 'theo_nguoi' ? 'người/tháng' : 'm³' }}</strong>
-                </li>
-                <li class="list-group-item d-flex justify-content-between px-0"><span>Phí dịch vụ</span><strong>{{ \App\Support\VietnameseHelper::money($room->service_fee) }} / tháng</strong></li>
-                @php
-                    $contact = $room->motel->manager ?? $room->motel->landlord;
-                @endphp
-                <li class="list-group-item d-flex justify-content-between px-0"><span>Liên hệ xem phòng</span><strong>{{ $contact->fullname }} ({{ $contact->phone }})</strong></li>
-            </ul>
+        <div class="panel-warm p-4 mb-4">
+            <div class="small text-secondary mb-1">Giá thuê hằng tháng</div>
+            <div class="room-price-text fs-3 mb-3">{{ \App\Support\VietnameseHelper::money($room->price) }} / tháng</div>
+            <div class="panel-soft-sand p-3">
+                <ul class="list-unstyled mb-0 small">
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-secondary">Diện tích phòng</span><strong>{{ $room->area }} m²</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-secondary">Số người tối đa</span><strong>{{ $room->max_occupants }} người</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-secondary">Giá điện</span><strong>{{ \App\Support\VietnameseHelper::money($room->electric_price) }} / kWh</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-secondary">Giá nước</span>
+                        <strong>{{ \App\Support\VietnameseHelper::money($room->water_price) }} / {{ $room->water_calc_type === 'theo_nguoi' ? 'người/tháng' : 'm³' }}</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-secondary">Phí dịch vụ</span><strong>{{ \App\Support\VietnameseHelper::money($room->service_fee) }} / tháng</strong>
+                    </li>
+                    @php
+                        $contact = $room->motel->manager ?? $room->motel->landlord;
+                    @endphp
+                    <li class="d-flex justify-content-between pt-2">
+                        <span class="text-secondary">Liên hệ xem phòng</span><strong>{{ $contact->fullname }} ({{ $contact->phone }})</strong>
+                    </li>
+                </ul>
+            </div>
         </div>
 
-        <div class="panel-flat p-3">
-            <h2 class="h5 fw-bold mb-3">Đặt lịch xem phòng</h2>
+        <div class="panel-warm p-4">
+            <h2 class="h5 fw-bold mb-2">Đặt lịch xem phòng</h2>
             @if($room->status !== 'trong')
-                <div class="alert alert-secondary mb-0">Phòng này hiện không ở trạng thái trống.</div>
+                <div class="panel-soft-sand p-3 small text-secondary mb-0">Phòng này hiện không ở trạng thái trống.</div>
             @elseif(!auth()->check())
-                <p class="text-secondary small">Vui lòng đăng nhập bằng tài khoản Sinh viên để đặt lịch hẹn xem phòng trực tiếp.</p>
-                <a href="{{ route('login') }}" class="btn btn-primary w-100">Đăng nhập để đặt lịch</a>
+                <p class="text-secondary small mb-3">Đăng nhập bằng tài khoản Sinh viên để đặt lịch hẹn xem phòng trực tiếp với người quản lý.</p>
+                <a href="{{ route('login') }}" class="btn btn-accent w-100">Đăng nhập để đặt lịch</a>
             @elseif(auth()->user()->role !== 'sinh_vien')
-                <div class="alert alert-secondary mb-0">Bạn đang đăng nhập với vai trò {{ auth()->user()->roleLabel() }}. Chỉ Sinh viên mới đặt lịch xem phòng.</div>
+                <div class="panel-soft-sand p-3 small text-secondary mb-0">Bạn đang đăng nhập với vai trò {{ auth()->user()->roleLabel() }}. Chỉ Sinh viên mới đặt lịch xem phòng.</div>
             @else
+                <p class="text-secondary small mb-3">Chọn ngày giờ phù hợp để qua xem phòng trực tiếp.</p>
                 <form id="bookingForm" method="POST" action="{{ route('appointments.book') }}" class="needs-validation" novalidate>
                     @csrf
                     <input type="hidden" name="phong_tro_id" value="{{ $room->id }}">
@@ -140,7 +154,7 @@
                         <label for="bookNote" class="form-label small fw-semibold">Ghi chú cho người quản lý</label>
                         <textarea id="bookNote" name="note" class="form-control" rows="2" placeholder="VD: Em muốn qua xem phòng vào buổi sáng..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Xác nhận đặt lịch</button>
+                    <button type="submit" class="btn btn-accent w-100">Xác nhận đặt lịch</button>
                     <div id="bookingFeedback" class="alert d-none mt-3" role="alert"></div>
                 </form>
             @endif

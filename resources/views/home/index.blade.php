@@ -3,46 +3,63 @@
 @section('title', 'Tìm phòng trọ sinh viên Đà Nẵng')
 
 @section('top_strip')
-<section class="search-strip py-3">
+<section class="search-band-warm py-4">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-2">
-            <h1 class="h4 fw-bold mb-0">Cho thuê phòng trọ sinh viên tại Đà Nẵng</h1>
-            <div class="small text-secondary">
-                {{ $stats['vacant_rooms'] }} phòng đang trống tại {{ $stats['total_motels'] }} khu trọ ·
-                Giá từ {{ $stats['min_price'] > 0 ? \App\Support\VietnameseHelper::money($stats['min_price']) : '—' }}/tháng
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+            <div>
+                <h1 class="h4 fw-bold mb-1">Cho thuê phòng trọ sinh viên tại Đà Nẵng</h1>
+                <p class="small text-secondary mb-0">
+                    Gần ĐH Sư phạm, Bách khoa, Kinh tế — giá minh bạch, đặt lịch xem phòng trực tiếp.
+                </p>
             </div>
+            <span class="badge-sage rounded-pill px-3 py-1 small">
+                {{ $stats['vacant_rooms'] }} phòng trống · {{ $stats['total_motels'] }} khu trọ · Từ {{ $stats['min_price'] > 0 ? \App\Support\VietnameseHelper::money($stats['min_price']) : '—' }}/tháng
+            </span>
         </div>
-        <form method="GET" action="{{ route('home') }}" class="row g-2 align-items-center">
-            <div class="col-md-4">
-                <label for="top-q" class="visually-hidden">Từ khóa tìm kiếm</label>
-                <input type="text" id="top-q" name="q" class="form-control form-control-sm"
-                       value="{{ $q }}" placeholder="Nhập tên đường, khu trọ, mã phòng...">
-            </div>
-            <div class="col-md-3">
-                <label for="top-area" class="visually-hidden">Quận / Khu vực</label>
-                <select id="top-area" name="khu_vuc_id" class="form-select form-select-sm">
-                    <option value="0">Tất cả quận / khu vực</option>
-                    @foreach($areas as $area)
-                        <option value="{{ $area->id }}" {{ (int) $khuVucId === (int) $area->id ? 'selected' : '' }}>
-                            {{ $area->name }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="col-md-3">
-                <label for="top-pmax" class="visually-hidden">Giá tối đa</label>
-                <select id="top-pmax" name="price_max" class="form-select form-select-sm">
-                    <option value="">Mọi mức giá</option>
-                    <option value="2000000" {{ (string) $priceMax === '2000000' ? 'selected' : '' }}>Dưới 2 triệu/tháng</option>
-                    <option value="2500000" {{ (string) $priceMax === '2500000' ? 'selected' : '' }}>Dưới 2,5 triệu/tháng</option>
-                    <option value="3000000" {{ (string) $priceMax === '3000000' ? 'selected' : '' }}>Dưới 3 triệu/tháng</option>
-                    <option value="4000000" {{ (string) $priceMax === '4000000' ? 'selected' : '' }}>Dưới 4 triệu/tháng</option>
-                </select>
-            </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Tìm phòng</button>
+
+        <form method="GET" action="{{ route('home') }}" class="search-bar-box mb-3">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <label for="top-q" class="visually-hidden">Từ khóa tìm kiếm</label>
+                    <input type="text" id="top-q" name="q" class="form-control form-control-sm"
+                           value="{{ $q }}" placeholder="Nhập tên đường, khu trọ, mã phòng (VD: Ton Duc Thang)...">
+                </div>
+                <div class="col-md-3">
+                    <label for="top-area" class="visually-hidden">Quận / Khu vực</label>
+                    <select id="top-area" name="khu_vuc_id" class="form-select form-select-sm">
+                        <option value="0">Tất cả quận / khu vực</option>
+                        @foreach($areas as $area)
+                            <option value="{{ $area->id }}" {{ (int) $khuVucId === (int) $area->id ? 'selected' : '' }}>
+                                {{ $area->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="top-pmax" class="visually-hidden">Giá tối đa</label>
+                    <select id="top-pmax" name="price_max" class="form-select form-select-sm">
+                        <option value="">Mọi mức giá</option>
+                        <option value="2000000" {{ (string) $priceMax === '2000000' ? 'selected' : '' }}>Dưới 2 triệu</option>
+                        <option value="2500000" {{ (string) $priceMax === '2500000' ? 'selected' : '' }}>Dưới 2,5 triệu</option>
+                        <option value="3000000" {{ (string) $priceMax === '3000000' ? 'selected' : '' }}>Dưới 3 triệu</option>
+                        <option value="4000000" {{ (string) $priceMax === '4000000' ? 'selected' : '' }}>Dưới 4 triệu</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary btn-sm w-100">Tìm phòng</button>
+                </div>
             </div>
         </form>
+
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <span class="small text-secondary me-1">Khu vực nhanh:</span>
+            <a href="{{ route('home', array_filter(['q' => $q ?: null, 'price_max' => $priceMax ?: null])) }}"
+               class="area-chip {{ (int) $khuVucId === 0 ? 'active' : '' }}">Tất cả</a>
+            @foreach($areas as $area)
+                <a href="{{ route('home', array_filter(['khu_vuc_id' => $area->id, 'q' => $q ?: null, 'price_max' => $priceMax ?: null])) }}"
+                   class="area-chip {{ (int) $khuVucId === (int) $area->id ? 'active' : '' }}">{{ $area->name }}</a>
+            @endforeach
+        </div>
     </div>
 </section>
 @endsection
@@ -50,7 +67,7 @@
 @section('content')
 <div class="row g-4">
     <aside class="col-lg-3">
-        <div class="panel-flat p-3">
+        <div class="panel-warm p-3">
             <h2 class="h6 fw-bold mb-3 pb-2 border-bottom">Lọc chi tiết</h2>
             <form method="GET" action="{{ route('home') }}">
                 <input type="hidden" name="q" value="{{ $q }}">
@@ -94,17 +111,19 @@
                 </div>
 
                 <div class="mb-3">
-                    <span class="form-label small fw-semibold d-block">Tiện ích phòng</span>
-                    @foreach($utilities as $util)
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="tien_ich[]"
-                                   value="{{ $util->id }}" id="util-{{ $util->id }}"
-                                   {{ in_array($util->id, $selectedUtils, true) ? 'checked' : '' }}>
-                            <label class="form-check-label small" for="util-{{ $util->id }}">
-                                {{ $util->name }}
-                            </label>
-                        </div>
-                    @endforeach
+                    <span class="form-label small fw-semibold d-block mb-2">Tiện ích mong muốn</span>
+                    <div class="util-chip-list">
+                        @foreach($utilities as $util)
+                            <div>
+                                <input class="util-chip-input" type="checkbox" name="tien_ich[]"
+                                       value="{{ $util->id }}" id="util-{{ $util->id }}"
+                                       {{ in_array($util->id, $selectedUtils, true) ? 'checked' : '' }}>
+                                <label class="util-chip-label" for="util-{{ $util->id }}">
+                                    {{ $util->name }}
+                                </label>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-sm w-100">Áp dụng bộ lọc</button>
@@ -122,15 +141,15 @@
                 <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#mapCollapse" aria-expanded="true" aria-controls="mapCollapse">
                     Ẩn / Hiện bản đồ khu trọ
                 </button>
-                <span class="text-muted small">Trang {{ $rooms->currentPage() }}/{{ $rooms->lastPage() }}</span>
+                <span class="text-secondary small">Trang {{ $rooms->currentPage() }}/{{ $rooms->lastPage() }}</span>
             </div>
         </div>
 
         <div class="collapse show mb-4" id="mapCollapse">
-            <div class="panel-flat p-2">
-                <div class="d-flex justify-content-between align-items-center px-1 pb-2 small text-muted flex-wrap gap-1">
-                    <span>Vị trí các khu trọ đang có phòng trống tại Đà Nẵng</span>
-                    <span>Mốc tính khoảng cách: {{ config('services.school.name') }}</span>
+            <div class="panel-warm p-2">
+                <div class="d-flex justify-content-between align-items-center px-2 py-1 small text-secondary flex-wrap gap-1">
+                    <span>Vị trí các khu trọ còn phòng trống quanh trường</span>
+                    <span>Mốc đo: {{ config('services.school.name') }}</span>
                 </div>
                 <div id="motelMap" class="map-box"
                      data-center-lat="{{ config('services.school.lat') }}"
@@ -140,8 +159,8 @@
         </div>
 
         @if($rooms->isEmpty())
-            <div class="panel-flat text-center p-4">
-                <p class="text-muted mb-3">Không tìm thấy phòng trống nào phù hợp với bộ lọc hiện tại.</p>
+            <div class="panel-warm text-center p-5">
+                <p class="text-secondary mb-3">Không tìm thấy phòng trống nào khớp với tiêu chí bạn vừa chọn.</p>
                 <a href="{{ route('home') }}" class="btn btn-primary btn-sm">Xem tất cả phòng trống</a>
             </div>
         @else
@@ -152,22 +171,21 @@
                             @php
                                 $imgSrc = $room->primaryImage ? asset($room->primaryImage->image_url) : asset('images/rooms/room-1.jpg');
                             @endphp
-                            <a href="{{ route('rooms.show', $room->id) }}">
+                            <a href="{{ route('rooms.show', $room->id) }}" class="room-thumb-wrap">
                                 <img src="{{ $imgSrc }}" class="room-thumb" alt="Phòng {{ $room->room_name }} tại {{ $room->motel->name }}">
                             </a>
                             <div class="p-3 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                    <h3 class="h6 fw-semibold mb-0">
-                                        <a href="{{ route('rooms.show', $room->id) }}" class="text-decoration-none text-dark">
-                                            {{ $room->room_name }} — {{ $room->motel->name }}
-                                        </a>
-                                    </h3>
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="room-meta-pill">{{ $room->motel->area->name }}</span>
+                                    <span class="small text-secondary">{{ $room->area }} m² · {{ $room->motel->distance_to_school_km }} km</span>
                                 </div>
+                                <h3 class="h6 fw-semibold mb-1">
+                                    <a href="{{ route('rooms.show', $room->id) }}" class="text-decoration-none text-dark">
+                                        {{ $room->room_name }} — {{ $room->motel->name }}
+                                    </a>
+                                </h3>
                                 <div class="room-price-text mb-1">{{ \App\Support\VietnameseHelper::money($room->price) }} / tháng</div>
-                                <p class="small text-secondary mb-1">{{ $room->motel->address }}, {{ $room->motel->area->name }}</p>
-                                <p class="small text-muted mb-2">
-                                    {{ $room->area }} m² · Tối đa {{ $room->max_occupants }} người · Cách ĐHSP {{ $room->motel->distance_to_school_km }} km
-                                </p>
+                                <p class="small text-secondary mb-2">{{ $room->motel->address }} · Tối đa {{ $room->max_occupants }} người</p>
                                 <div class="d-flex flex-wrap gap-1 mb-3">
                                     @foreach($room->utilities->take(3) as $u)
                                         <span class="tag-muted">{{ $u->name }}</span>

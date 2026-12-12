@@ -3,16 +3,16 @@
 @section('title', 'Quản lý phòng - ' . $motel->name)
 
 @section('content')
-<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+<div class="page-header-warm d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
     <div>
         <a href="{{ route(auth()->user()->dashboardRoute()) }}" class="btn btn-outline-secondary btn-sm mb-2">← Quay lại khu trọ</a>
         <h1 class="h3 fw-bold mb-1">Phòng &amp; Hợp đồng — {{ $motel->name }}</h1>
-        <p class="text-secondary mb-0">{{ $motel->address }}, {{ $motel->area->name }}</p>
+        <p class="text-secondary small mb-0">{{ $motel->address }}, {{ $motel->area->name }}</p>
     </div>
     <a href="{{ route('manager.invoices', ['motel_id' => $motel->id]) }}" class="btn btn-primary btn-sm">Ghi điện nước khu này</a>
 </div>
 
-<div class="panel-flat p-3 mb-4">
+<div class="panel-warm p-4 mb-4">
     <h2 class="h5 fw-bold mb-3">Thêm phòng trọ mới</h2>
     <form method="POST" action="{{ route('manager.rooms.store', $motel->id) }}" enctype="multipart/form-data" class="needs-validation" novalidate>
         @csrf
@@ -81,19 +81,19 @@
 <div class="row g-3">
     @foreach($rooms as $room)
         <div class="col-md-6">
-            <div class="panel-flat p-3 h-100">
+            <div class="panel-warm p-4 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <h3 class="h5 fw-bold mb-0">{{ $room->room_name }}</h3>
-                    <div>
+                    <div class="d-flex gap-1">
                         @if(!$room->is_approved)
-                            <span class="badge text-bg-secondary">Chờ Admin duyệt</span>
+                            <span class="badge badge-sand rounded-pill px-2 py-1">Chờ Admin duyệt</span>
                         @endif
                         @if($room->status === 'trong')
-                            <span class="badge text-bg-success">Trống</span>
+                            <span class="badge badge-sage rounded-pill px-2 py-1">Trống</span>
                         @elseif($room->status === 'da_thue')
-                            <span class="badge text-bg-warning">Đã thuê</span>
+                            <span class="badge badge-terra rounded-pill px-2 py-1">Đã thuê</span>
                         @else
-                            <span class="badge text-bg-secondary">Bảo trì</span>
+                            <span class="badge badge-sand rounded-pill px-2 py-1">Bảo trì</span>
                         @endif
                     </div>
                 </div>
@@ -111,7 +111,7 @@
                 </div>
 
                 @if($room->activeContract)
-                    <div class="alert alert-light border py-2 px-3 small mb-3">
+                    <div class="panel-soft-sand py-2 px-3 small mb-3">
                         Người thuê: <strong>{{ $room->activeContract->student->fullname }}</strong> ({{ $room->activeContract->student->phone }})<br>
                         Từ {{ $room->activeContract->start_date->format('d/m/Y') }} · Cọc {{ \App\Support\VietnameseHelper::money($room->activeContract->deposit) }}
                     </div>
@@ -124,7 +124,7 @@
                         <a href="{{ route('contracts.show', $room->activeContract->id) }}" target="_blank" class="btn btn-primary btn-sm">In hợp đồng</a>
                         <form method="POST" action="{{ route('manager.contracts.end', $room->activeContract->id) }}" data-confirm="Xác nhận thanh lý hợp đồng và trả phòng về Trống?">
                             @csrf
-                            <button type="submit" class="btn btn-danger btn-sm">Thanh lý HĐ</button>
+                            <button type="submit" class="btn btn-accent btn-sm">Thanh lý HĐ</button>
                         </form>
                     @endif
 
