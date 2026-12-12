@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -e
 
-PORT="${PORT:-10000}"
-printf "Listen %s\n" "${PORT}" > /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/*.conf
+PORT="${PORT:-8080}"
+sed -ri "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
+sed -ri "s/:80>/:${PORT}>/g" /etc/apache2/sites-available/*.conf
 
 if [ ! -f .env ]; then
     cp .env.example .env
@@ -13,9 +13,11 @@ if [ -z "${APP_KEY:-}" ] && ! grep -q '^APP_KEY=base64:' .env; then
     php artisan key:generate --force
 fi
 
-if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
-    mkdir -p database
-    touch database/database.sqlite
+if [ "${DB_CONNECTION:-}" = "sqlite" ] || grep -q '^DB_CONNECTION=sqlite' .env; then
+    export DB_CONNECTION=sqlite
+    if [ ! -f database/database.sqlite ]; then
+        touch database/database.sqlite
+    fi
 fi
 
 php artisan storage:link || true
@@ -26,10 +28,10 @@ if [ "${USER_COUNT}" = "0" ]; then
     php artisan db:seed --force
 fi
 
+chown -R www-data:www-data database storage bootstrap/cache public
+
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
-
-chown -R www-data:www-data database storage bootstrap/cache
 
 exec apache2-foreground
