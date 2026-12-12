@@ -1,7 +1,8 @@
 # 🏠 Trọ Sinh Viên — Đồ án LTW19: Tìm phòng trọ và Quản lý nhà trọ (Nhóm W11)
 
 - **Mã đề tài:** LTW19 (`★★☆`) — Tìm phòng trọ và quản lý nhà trọ
-- **Framework & Công nghệ:** **Laravel 13.45.0** (PHP 8.4, MVC, Eloquent ORM, Blade), **MySQL / MariaDB** (hỗ trợ SQLite chạy thử nhanh), **Bootstrap 5.3**, **Chart.js 4.4**, **Leaflet 1.9 + OpenStreetMap**, **VNPay Sandbox API (HMAC-SHA512 + IPN)**.
+- **URL triển khai thực tế (HTTPS):** <https://tro-sinh-vien-nhom11.onrender.com>
+- **Framework & Công nghệ:** **Laravel 13.45.0** (PHP 8.4, MVC, Eloquent ORM, Blade), **MySQL / MariaDB** (hỗ trợ SQLite chạy thử nhanh & Render Docker), **Bootstrap 5.3**, **Chart.js 4.4**, **Leaflet 1.9 + OpenStreetMap**, **VNPay Sandbox API (HMAC-SHA512 + IPN)**.
 
 ## 👥 Bảng phân công chức năng chính (Nhóm W11)
 
@@ -28,7 +29,7 @@ php artisan storage:link
    mysql -u root -p < database/tai-khoan.sql
    ```
 2. Cấu hình `DB_CONNECTION=mysql`, `DB_DATABASE=ltw19_tro`, `DB_USERNAME=nhom11_app`, `DB_PASSWORD=...` trong `.env`.
-3. Tạo bảng và nạp dữ liệu mẫu (33 phòng trọ, 6 khu trọ, hóa đơn, hợp đồng, sự cố):
+3. Tạo bảng và nạp dữ liệu mẫu (33 phòng trọ, 7 khu trọ tại 6 quận/huyện Đà Nẵng, hóa đơn, hợp đồng, sự cố):
    ```bash
    php artisan migrate:fresh --seed
    ```
