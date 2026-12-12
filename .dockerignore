@@ -1,0 +1,14 @@
+.git
+.env
+.env.backup
+vendor
+node_modules
+database/*.sqlite
+database/*.sqlite-journal
+storage/logs/*.log
+*.docx
+*.pdf
+*.pptx
+*.zip
+Bao*
+Nhom11_Baitap*
