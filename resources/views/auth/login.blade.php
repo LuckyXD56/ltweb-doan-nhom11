@@ -29,10 +29,14 @@
                 </div>
                 <div class="mb-3">
                     <label for="loginPass" class="form-label small fw-semibold">Mật khẩu</label>
-                    <input type="password" id="loginPass" name="password" class="form-control"
-                           placeholder="Nhập mật khẩu" required autocomplete="current-password">
+                    <div class="input-group">
+                        <input type="password" id="loginPass" name="password" class="form-control"
+                               placeholder="Nhập mật khẩu" required autocomplete="current-password">
+                        <button type="button" class="btn btn-outline-secondary js-toggle-password"
+                                data-target="#loginPass" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary w-100">Đăng nhập</button>
             </form>
 
             <p class="text-center small text-secondary mt-3 mb-0">
@@ -40,13 +44,18 @@
             </p>
 
             <div class="panel-soft-sand p-3 mt-4 small">
-                <strong class="d-block mb-1">Tài khoản thử nghiệm (mật khẩu: <code>123456</code>)</strong>
-                <ul class="mb-0 ps-3 text-secondary">
-                    <li>Admin: <code>0900000001</code></li>
-                    <li>Chủ trọ 1: <code>0901111111</code> · Chủ trọ 2: <code>0901222222</code></li>
-                    <li>Quản lý Khu A: <code>0902222222</code> · Khu B: <code>0903333333</code></li>
-                    <li>Sinh viên: <code>0904444444</code> (đang thuê P101)</li>
-                </ul>
+                <strong class="d-block mb-2">Điền nhanh tài khoản thử nghiệm (mật khẩu: <code>123456</code>)</strong>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <button type="button" class="btn btn-outline-primary btn-sm js-demo-fill"
+                            data-phone="0904444444" data-password="123456">Sinh viên (P101)</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm js-demo-fill"
+                            data-phone="0901111111" data-password="123456">Chủ trọ 1</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm js-demo-fill"
+                            data-phone="0902222222" data-password="123456">Quản lý Khu A</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm js-demo-fill"
+                            data-phone="0900000001" data-password="123456">Admin</button>
+                </div>
+                <div id="demoFillHint" class="text-secondary small">Bấm nút vai trò bất kỳ để tự động điền thông tin đăng nhập.</div>
             </div>
         </div>
     </div>

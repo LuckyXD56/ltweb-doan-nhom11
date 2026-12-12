@@ -21,13 +21,97 @@
 
     // 3. Room gallery thumbnail switcher
     const mainImage = document.getElementById('mainRoomImage');
-    document.querySelectorAll('.js-thumb-img').forEach((img) => {
-        img.addEventListener('click', () => {
-            if (mainImage) {
-                mainImage.src = img.src;
+    const thumbButtons = document.querySelectorAll('.js-thumb-btn');
+    thumbButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const nextSrc = btn.getAttribute('data-src');
+            if (mainImage && nextSrc) {
+                mainImage.src = nextSrc;
             }
+            thumbButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
         });
     });
+
+    // 3b. Auto-submit filters on dropdown/sort change
+    document.querySelectorAll('.js-auto-submit').forEach((el) => {
+        el.addEventListener('change', () => {
+            if (el.form) el.form.submit();
+        });
+    });
+
+    // 3c. Show/hide password toggle
+    document.querySelectorAll('.js-toggle-password').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = document.querySelector(btn.getAttribute('data-target') || '');
+            if (!target) return;
+            const isHidden = target.getAttribute('type') === 'password';
+            target.setAttribute('type', isHidden ? 'text' : 'password');
+            btn.textContent = isHidden ? 'Ẩn' : 'Hiện';
+        });
+    });
+
+    // 3d. 1-click quick fill for test accounts on login page
+    document.querySelectorAll('.js-demo-fill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const phoneInput = document.getElementById('loginPhone');
+            const passInput = document.getElementById('loginPass');
+            const hint = document.getElementById('demoFillHint');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            const phone = btn.getAttribute('data-phone') || '';
+            const pass = btn.getAttribute('data-password') || '';
+            if (phoneInput) phoneInput.value = phone;
+            if (passInput) passInput.value = pass;
+            if (hint) {
+                hint.textContent = 'Đã điền ' + btn.textContent.trim() + ' (' + phone + '). Bấm "Đăng nhập" để vào hệ thống.';
+            }
+            if (submitBtn) submitBtn.focus();
+        });
+    });
+
+    // 3e. Quick time chips on room booking form
+    const timeChips = document.querySelectorAll('.js-time-chip');
+    timeChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+            const target = document.querySelector(chip.getAttribute('data-target') || '');
+            const timeVal = chip.getAttribute('data-time') || '';
+            if (target && timeVal) {
+                target.value = timeVal;
+            }
+            timeChips.forEach((c) => c.classList.remove('active'));
+            chip.classList.add('active');
+        });
+    });
+
+    // 3f. Back to top floating button
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+            backToTopBtn.classList.toggle('d-none', window.scrollY < 360);
+        }, { passive: true });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // 3g. Bootstrap tab URL hash persistence
+    if (window.bootstrap && window.bootstrap.Tab) {
+        const hash = window.location.hash;
+        if (hash) {
+            const trigger = document.querySelector('[data-bs-toggle="tab"][data-bs-target="' + hash + '"]');
+            if (trigger) {
+                window.bootstrap.Tab.getOrCreateInstance(trigger).show();
+            }
+        }
+        document.querySelectorAll('[data-bs-toggle="tab"]').forEach((tabEl) => {
+            tabEl.addEventListener('shown.bs.tab', (e) => {
+                const target = e.target.getAttribute('data-bs-target');
+                if (target && window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', target);
+                }
+            });
+        });
+    }
 
     // 4. Client-side validation feedback (Bootstrap needs-validation)
     document.querySelectorAll('form.needs-validation').forEach((form) => {
@@ -90,7 +174,14 @@
                 const data = await res.json();
                 if (feedback) {
                     feedback.className = 'alert mt-3 ' + (res.ok && data.status === 'success' ? 'alert-success' : 'alert-danger');
-                    feedback.textContent = data.message || 'Đã xử lý yêu cầu.';
+                    feedback.textContent = (data.message || 'Đã xử lý yêu cầu.') + ' ';
+                    if (res.ok && data.status === 'success') {
+                        const myApptLink = document.createElement('a');
+                        myApptLink.href = '/sinh-vien#sv-appointments';
+                        myApptLink.className = 'fw-semibold text-decoration-underline ms-1';
+                        myApptLink.textContent = 'Xem lịch hẹn của tôi →';
+                        feedback.appendChild(myApptLink);
+                    }
                     feedback.classList.remove('d-none');
                 }
                 if (res.ok && data.status === 'success') {

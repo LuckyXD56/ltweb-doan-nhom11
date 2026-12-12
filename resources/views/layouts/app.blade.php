@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="@yield('meta_description', 'Tìm phòng trọ sinh viên Đà Nẵng gần ĐH Sư phạm, Bách khoa, Kinh tế — giá minh bạch, bản đồ Leaflet, đặt lịch xem phòng và quản lý hóa đơn điện nước.')">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Trọ Sinh Viên Đà Nẵng')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
@@ -115,6 +116,7 @@
         <div>Khu vực Đà Nẵng · Quanh ĐH Sư phạm – ĐH Đà Nẵng</div>
     </div>
 </footer>
+<button type="button" id="backToTopBtn" class="btn btn-primary btn-sm back-to-top-btn d-none" aria-label="Lên đầu trang" title="Lên đầu trang">↑ Đầu trang</button>
 
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('vendor/chartjs/chart.umd.min.js') }}"></script>

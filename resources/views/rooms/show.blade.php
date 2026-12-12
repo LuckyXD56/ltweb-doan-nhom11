@@ -37,9 +37,13 @@
             @endphp
             <img id="mainRoomImage" src="{{ $firstImg }}" class="gallery-main" alt="Ảnh phòng {{ $room->room_name }}">
             @if($room->images->count() > 1)
-                <div class="d-flex flex-wrap gap-2 mt-2">
+                <div class="d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Chọn ảnh phòng">
                     @foreach($room->images as $img)
-                        <img src="{{ asset($img->image_url) }}" class="gallery-thumb js-thumb-img" alt="Ảnh thu nhỏ phòng {{ $room->room_name }}">
+                        <button type="button" class="thumb-btn js-thumb-btn {{ $loop->first ? 'active' : '' }}"
+                                data-src="{{ asset($img->image_url) }}"
+                                aria-label="Xem ảnh {{ $loop->iteration }} của phòng {{ $room->room_name }}">
+                            <img src="{{ asset($img->image_url) }}" class="gallery-thumb" alt="Ảnh thu nhỏ {{ $loop->iteration }} phòng {{ $room->room_name }}">
+                        </button>
                     @endforeach
                 </div>
             @endif
@@ -119,8 +123,9 @@
                     @php
                         $contact = $room->motel->manager ?? $room->motel->landlord;
                     @endphp
-                    <li class="d-flex justify-content-between pt-2">
-                        <span class="text-secondary">Liên hệ xem phòng</span><strong>{{ $contact->fullname }} ({{ $contact->phone }})</strong>
+                    <li class="d-flex justify-content-between align-items-center pt-2 gap-2 flex-wrap">
+                        <span class="text-secondary">Liên hệ xem phòng</span>
+                        <a href="tel:{{ $contact->phone }}" class="fw-bold text-decoration-none">{{ $contact->fullname }} ({{ $contact->phone }})</a>
                     </li>
                 </ul>
             </div>
@@ -140,15 +145,23 @@
                 <form id="bookingForm" method="POST" action="{{ route('appointments.book') }}" class="needs-validation" novalidate>
                     @csrf
                     <input type="hidden" name="phong_tro_id" value="{{ $room->id }}">
-                    <div class="row g-2 mb-3">
+                    <div class="row g-2 mb-2">
                         <div class="col-6">
                             <label for="bookDate" class="form-label small fw-semibold">Ngày hẹn</label>
-                            <input type="date" id="bookDate" name="appointment_date" class="form-control" min="{{ date('Y-m-d') }}" required>
+                            <input type="date" id="bookDate" name="appointment_date" class="form-control"
+                                   value="{{ date('Y-m-d', strtotime('+1 day')) }}" min="{{ date('Y-m-d') }}" required>
                         </div>
                         <div class="col-6">
                             <label for="bookTime" class="form-label small fw-semibold">Giờ hẹn</label>
-                            <input type="time" id="bookTime" name="appointment_time" class="form-control" required>
+                            <input type="time" id="bookTime" name="appointment_time" class="form-control" value="09:00" required>
                         </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-1 mb-3">
+                        <span class="small text-secondary me-1">Giờ gợi ý:</span>
+                        @foreach(['09:00', '14:00', '16:30', '18:00'] as $presetTime)
+                            <button type="button" class="area-chip js-time-chip {{ $presetTime === '09:00' ? 'active' : '' }}"
+                                    data-target="#bookTime" data-time="{{ $presetTime }}">{{ $presetTime }}</button>
+                        @endforeach
                     </div>
                     <div class="mb-3">
                         <label for="bookNote" class="form-label small fw-semibold">Ghi chú cho người quản lý</label>

@@ -449,10 +449,34 @@ select.form-select::picker-icon {
     border-radius: 8px;
     cursor: pointer;
     border: 2px solid transparent;
+    display: block;
 }
 
+.thumb-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 8px;
+}
+
+.thumb-btn.active .gallery-thumb,
 .gallery-thumb:hover {
     border-color: var(--brand-forest);
+}
+
+.back-to-top-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1030;
+    box-shadow: 0 6px 16px rgba(30, 77, 59, 0.22);
+}
+
+@media (min-width: 992px) {
+    .sticky-filter-panel {
+        position: sticky;
+        top: 76px;
+    }
 }
 
 .map-box {
