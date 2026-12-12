@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Trọ Sinh Viên Đà Nẵng')</title>
+    <title>@yield('title', 'Wave · Trọ Sinh Viên Đà Nẵng')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
@@ -13,15 +14,8 @@
 <header class="sticky-top">
     <nav class="navbar navbar-expand-lg navbar-light navbar-site" aria-label="Điều hướng chính">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 10.5L12 3l9 7.5"></path>
-                        <path d="M5 9.5V20h14V9.5"></path>
-                        <path d="M10 20v-5h4v5"></path>
-                    </svg>
-                </span>
-                <span>Trọ Sinh Viên</span>
+            <a class="navbar-brand d-flex align-items-center gap-2 py-1" href="{{ route('home') }}">
+                <img src="{{ asset('images/logo.png') }}" alt="Wave — Student Room Finder" class="brand-logo">
                 <span class="brand-city-pill">Đà Nẵng</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
@@ -116,7 +110,7 @@
 
 <footer class="site-footer py-3 mt-5">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
-        <div><strong>Trọ Sinh Viên</strong> · Hệ thống tìm phòng trọ và quản lý nhà trọ (LTW19 — Nhóm W11)</div>
+        <div><strong>Wave — Trọ Sinh Viên</strong> · Hệ thống tìm phòng trọ và quản lý nhà trọ (LTW19 — Nhóm W11)</div>
         <div>Khu vực Đà Nẵng · Quanh ĐH Sư phạm – ĐH Đà Nẵng</div>
     </div>
 </footer>

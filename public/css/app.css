@@ -44,16 +44,16 @@ a:hover {
     letter-spacing: -0.02em;
 }
 
-.brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background-color: var(--brand-forest);
-    color: #ffffff;
-    flex-shrink: 0;
+.brand-logo {
+    height: 36px;
+    width: auto;
+    display: block;
+}
+
+.auth-logo {
+    height: 44px;
+    width: auto;
+    display: block;
 }
 
 .brand-city-pill {
