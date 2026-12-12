@@ -7,7 +7,11 @@
     <div class="col-md-6 col-lg-5">
         <div class="panel-warm p-4">
             <div class="mb-4">
-                <img src="{{ asset('images/logo.png') }}" alt="Wave — Student Room Finder" class="auth-logo mb-3">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo Trọ Sinh Viên" class="auth-logo">
+                    <span class="fw-bold fs-5">Trọ Sinh Viên</span>
+                    <span class="brand-city-pill">Đà Nẵng</span>
+                </div>
                 <h1 class="h4 fw-bold mb-1">Đăng nhập hệ thống</h1>
                 <p class="text-secondary small mb-0">Dành cho Sinh viên, Chủ trọ, Quản lý khu trọ và Quản trị viên.</p>
             </div>
