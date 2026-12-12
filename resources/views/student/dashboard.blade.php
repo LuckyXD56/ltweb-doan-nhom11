@@ -201,6 +201,7 @@
                             <div class="mb-2">
                                 <label for="incRoom" class="form-label small fw-semibold">Phòng đang thuê</label>
                                 <select id="incRoom" name="phong_tro_id" class="form-select form-select-sm" required>
+                                    <option value="">-- Chọn phòng đang thuê --</option>
                                     @foreach($activeContracts as $ac)
                                         <option value="{{ $ac->phong_tro_id }}">{{ $ac->room->room_name }} — {{ $ac->room->motel->name }}</option>
                                     @endforeach
@@ -273,6 +274,7 @@
                     <div class="col-md-5">
                         <label for="revCon" class="form-label small fw-semibold">Chọn hợp đồng khu trọ</label>
                         <select id="revCon" name="hop_dong_id" class="form-select form-select-sm" required>
+                            <option value="">-- Chọn hợp đồng khu trọ --</option>
                             @foreach($reviewableContracts as $rc)
                                 <option value="{{ $rc->id }}">{{ $rc->room->motel->name }} (Phòng {{ $rc->room->room_name }})</option>
                             @endforeach

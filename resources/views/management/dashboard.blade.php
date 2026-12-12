@@ -81,6 +81,7 @@
                     <div class="col-6">
                         <label for="mArea" class="form-label small fw-semibold">Quận / Khu vực</label>
                         <select id="mArea" name="khu_vuc_id" class="form-select form-select-sm" required>
+                            <option value="">-- Chọn khu vực --</option>
                             @foreach($areas as $a)
                                 <option value="{{ $a->id }}">{{ $a->name }}</option>
                             @endforeach

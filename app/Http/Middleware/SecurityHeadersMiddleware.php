@@ -16,6 +16,18 @@ class SecurityHeadersMiddleware
 
         $response = $next($request);
 
+        $contentType = (string) $response->headers->get('Content-Type', '');
+        if (str_contains($contentType, 'text/html') && is_string($content = $response->getContent())) {
+            $cleaned = preg_replace(
+                '/(<input\s+type="hidden"\s+name="_token"\s+value="[^"]*")\s+autocomplete="off"(>)/i',
+                '$1$2',
+                $content
+            );
+            if (is_string($cleaned)) {
+                $response->setContent($cleaned);
+            }
+        }
+
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
