@@ -13,10 +13,16 @@ if [ -z "${APP_KEY:-}" ] && ! grep -q '^APP_KEY=base64:' .env; then
     php artisan key:generate --force
 fi
 
-if [ "${DB_CONNECTION:-}" = "sqlite" ] || grep -q '^DB_CONNECTION=sqlite' .env; then
+if [ "${DB_CONNECTION:-}" = "sqlite" ] || { [ -z "${DB_CONNECTION:-}" ] && grep -q '^DB_CONNECTION=sqlite' .env; }; then
     export DB_CONNECTION=sqlite
-    if [ ! -f database/database.sqlite ]; then
-        touch database/database.sqlite
+    sed -i 's|^DB_CONNECTION=.*|DB_CONNECTION=sqlite|' .env
+    if [ -z "${DB_DATABASE:-}" ] || [ "${DB_DATABASE:-}" = "ltw19_tro" ]; then
+        export DB_DATABASE="/var/www/html/database/database.sqlite"
+    fi
+    sed -i "s|^DB_DATABASE=.*|DB_DATABASE=${DB_DATABASE}|" .env
+    mkdir -p "$(dirname "${DB_DATABASE}")"
+    if [ ! -f "${DB_DATABASE}" ]; then
+        touch "${DB_DATABASE}"
     fi
 fi
 
@@ -28,10 +34,10 @@ if [ "${USER_COUNT}" = "0" ]; then
     php artisan db:seed --force
 fi
 
-chown -R www-data:www-data database storage bootstrap/cache public
-
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
+
+chown -R www-data:www-data database storage bootstrap/cache public
 
 exec apache2-foreground
