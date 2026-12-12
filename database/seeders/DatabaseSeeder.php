@@ -138,16 +138,17 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 4. 6 Khu trọ (tọa độ Đà Nẵng thật, tính khoảng cách Haversine đến ĐHSP ĐN)
+        // 4. 7 Khu trọ phủ đủ cả 6 quận Đà Nẵng (dữ liệu mô phỏng sát thị trường Nhà Tốt Đà Nẵng)
         $schoolLat = 16.060900;
         $schoolLng = 108.158300;
         $motelDefs = [
-            [$landlord1->id, $mgrA->id, 'Liên Chiểu', 'Khu Trọ Bình Minh - ĐHSP', '459 Tôn Đức Thắng, Hòa Khánh Nam', 16.0625, 108.1578, 'Cách cổng ĐH Sư Phạm 200m, camera an ninh 24/7, giờ giấc tự do, khu để xe rộng.'],
-            [$landlord1->id, $mgrA->id, 'Liên Chiểu', 'Chung Cư Mini Hòa Khánh', '72 Phạm Như Xương, Hòa Khánh Nam', 16.0672, 108.1510, 'Phòng mới xây có gác lửng, wifi cáp quang từng tầng, gần chợ Hòa Khánh.'],
-            [$landlord1->id, $mgrB->id, 'Hải Châu', 'Nhà Trọ Xanh - Hải Châu', '128 Nguyễn Văn Linh, Nam Dương', 16.0601, 108.2156, 'Trung tâm thành phố Đà Nẵng, có thang máy, khóa vân tay và bảo vệ trực đêm.'],
-            [$landlord1->id, $mgrB->id, 'Thanh Khê', 'Khu Trọ Sinh Viên Điện Biên Phủ', '214 Điện Biên Phủ, Chính Gián', 16.0668, 108.1885, 'Gần tuyến xe buýt và công viên 29/3, không gian yên tĩnh phù hợp học tập.'],
-            [$landlord2->id, null, 'Sơn Trà', 'Trọ Biển Xanh - Sơn Trà', '45 Ngô Quyền, An Hải Bắc', 16.0792, 108.2340, 'Khu vực thoáng mát gần cầu Sông Hàn, tiện đi làm thêm và thực tập.'],
-            [$landlord2->id, null, 'Ngũ Hành Sơn', 'Khu Trọ Làng Đại Học', '88 Nam Kỳ Khởi Nghĩa, Hòa Quý', 15.9845, 108.2485, 'Gần cụm trường Công nghệ Thông tin và Ngoại ngữ, giá sinh viên, sân phơi rộng.'],
+            [$landlord1->id, $mgrA->id, 'Liên Chiểu', 'Khu Trọ Bình Minh - ĐHSP', '459 Tôn Đức Thắng, Hòa Khánh Nam', 16.0625, 108.1578, 'Cách cổng ĐH Sư Phạm 200m, phòng gác lửng kiên cố, camera an ninh 24/7, giờ giấc tự do không chung chủ.'],
+            [$landlord1->id, $mgrA->id, 'Liên Chiểu', 'Trọ Gác Lửng Phạm Như Xương', '72 Phạm Như Xương, Hòa Khánh Nam', 16.0672, 108.1510, 'Gần ĐH Sư phạm và chợ Hòa Khánh, kiệt rộng 5m để xe thoải mái, wifi cáp quang từng tầng.'],
+            [$landlord1->id, $mgrB->id, 'Hải Châu', 'Phòng Trọ & Studio Nguyễn Văn Linh', '128 Nguyễn Văn Linh, Nam Dương', 16.0601, 108.2156, 'Trung tâm quận Hải Châu, gần ĐH Duy Tân, full nội thất (điều hòa, nóng lạnh, giường tủ), thang máy & khóa vân tay.'],
+            [$landlord1->id, $mgrB->id, 'Thanh Khê', 'Nhà Trọ Sinh Viên Điện Biên Phủ', '214 Điện Biên Phủ, Chính Gián', 16.0668, 108.1885, 'Gần trục Điện Biên Phủ – công viên 29/3 và trạm xe buýt, phòng sạch sẽ thoáng mát, an ninh 24/24.'],
+            [$landlord2->id, null, 'Sơn Trà', 'Studio Biển Xanh - Sơn Trà', '45 Ngô Quyền, An Hải Bắc', 16.0792, 108.2340, 'Khu vực Sơn Trà gần cầu Sông Hàn và biển Mỹ Khê, ban công thoáng mát, nội thất đầy đủ, giờ giấc tự do.'],
+            [$landlord2->id, null, 'Ngũ Hành Sơn', 'Khu Trọ Làng Đại Học - Hòa Quý', '88 Nam Kỳ Khởi Nghĩa, Hòa Quý', 15.9845, 108.2485, 'Gần cụm ĐH Kinh tế, CNTT Việt–Hàn và FPT Đà Nẵng, phòng rộng gác cao, sân phơi thoáng, giá sinh viên.'],
+            [$landlord2->id, null, 'Cẩm Lệ', 'Nhà Trọ Mới Xây Hòa An - Cẩm Lệ', '186 Trường Chinh, Hòa An', 16.0408, 108.1765, 'Cách ngã ba Huế 400m và ĐH Sư phạm ~2,9 km, phòng mới bàn giao có gác lửng, bếp nấu rộng, bãi xe có mái che.'],
         ];
 
         $motels = [];
@@ -168,36 +169,39 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // 5. Tạo 32 phòng trọ thật (>= 30 dòng thực thể chính theo yêu cầu mục 3 dòng 11)
+        // 5. Tạo 32 phòng trọ đã duyệt + 1 phòng chờ duyệt = 33 phòng (giá & diện tích sát thực tế Đà Nẵng)
         $rooms = [];
         $descriptions = [
-            'Phòng thoáng mát, cửa sổ lớn đón gió, có kệ bếp nấu ăn và nhà vệ sinh khép kín.',
-            'Phòng sạch sẽ vừa sơn sửa, có sẵn giường gỗ, tủ đồ và bàn học sinh viên.',
-            'Phòng ban công riêng rộng rãi, ánh sáng tự nhiên, thích hợp ở 2 người.',
-            'Phòng có gác lửng cao, tách biệt chỗ ngủ và góc học tập, an ninh tốt.',
-            'Phòng tầng trệt tiện dắt xe, lối đi riêng, không chung chủ, giờ giấc linh hoạt.',
-            'Phòng cao cấp đầy đủ tiện nghi cơ bản, cách âm tốt, wifi mạnh.',
+            'Phòng mới sơn sửa, có gác lửng cao ráo, kệ bếp lát đá và WC khép kín, giờ giấc tự do.',
+            'Full nội thất gồm giường nệm, tủ gỗ, bàn học, điều hòa và bình nóng lạnh — chỉ việc xách vali vào ở.',
+            'Phòng có ban công và cửa sổ lớn đón gió tự nhiên, lối đi riêng không chung chủ, thích hợp ở 2–3 sinh viên.',
+            'Thiết kế thông minh tách khu bếp và phòng ngủ trên gác lửng, wifi tốc độ cao, bãi giữ xe rộng rãi.',
+            'Phòng tầng trệt tiện dắt xe máy, gần chợ, siêu thị mini và trạm xe buýt đến các trường đại học.',
+            'Căn hộ mini tiện nghi đầy đủ: máy lạnh inverter, tủ lạnh mini, kệ bếp riêng, khóa vân tay an toàn.',
+            'Phòng thoáng sáng, phơi đồ thoải mái trên sân thượng có mái che, khu dân cư yên tĩnh phù hợp học tập.',
         ];
 
+        $roomCounts = [5, 5, 4, 5, 4, 5, 4]; // Tổng 32 phòng đã duyệt phủ đều 6 quận + 1 phòng chờ duyệt = 33
         $idx = 0;
         foreach ($motels as $mIdx => $motel) {
-            $roomCount = ($mIdx < 2) ? 6 : 5; // 6+6+5+5+5+5 = 32 phòng
+            $roomCount = $roomCounts[$mIdx];
             for ($r = 1; $r <= $roomCount; $r++) {
                 $floor = intdiv($r - 1, 2) + 1;
                 $num = (($r - 1) % 2) + 1;
                 $roomName = sprintf('P%d0%d', $floor, $num);
                 $basePrice = match ($mIdx) {
-                    0 => 1900000,
-                    1 => 1800000,
-                    2 => 2800000,
-                    3 => 2300000,
-                    4 => 2400000,
-                    default => 1600000,
+                    0 => 1850000, // Liên Chiểu (Tôn Đức Thắng): 2.0tr - 2.6tr
+                    1 => 1700000, // Liên Chiểu (Phạm Như Xương): 1.85tr - 2.45tr
+                    2 => 3000000, // Hải Châu (Nguyễn Văn Linh): 3.15tr - 3.6tr (trung tâm full nội thất)
+                    3 => 2250000, // Thanh Khê (Điện Biên Phủ): 2.4tr - 3.0tr
+                    4 => 2650000, // Sơn Trà (Ngô Quyền): 2.8tr - 3.25tr
+                    5 => 1650000, // Ngũ Hành Sơn (Làng ĐH): 1.8tr - 2.4tr
+                    default => 1950000, // Cẩm Lệ (Hòa An): 2.1tr - 2.55tr
                 };
                 $price = $basePrice + ($r * 150000);
-                $area = 17 + (($r + $mIdx) % 6) * 2.5;
+                $area = 18 + (($r + $mIdx) % 6) * 2.5;
                 $waterType = ($r % 3 === 0) ? 'theo_nguoi' : 'theo_khoi';
-                $waterPrice = $waterType === 'theo_nguoi' ? 50000 : 15000;
+                $waterPrice = $waterType === 'theo_nguoi' ? 60000 : 15000;
                 $status = 'trong';
 
                 $room = PhongTro::create([
