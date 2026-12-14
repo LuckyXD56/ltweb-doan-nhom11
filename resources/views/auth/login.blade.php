@@ -28,7 +28,10 @@
                            value="{{ old('phone', $oldPhone ?? '') }}" placeholder="VD: 0904444444" required autocomplete="username">
                 </div>
                 <div class="mb-3">
-                    <label for="loginPass" class="form-label small fw-semibold">Mật khẩu</label>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="loginPass" class="form-label small fw-semibold mb-0">Mật khẩu</label>
+                        <a href="{{ route('password.forgot') }}" class="small fw-semibold">Quên mật khẩu?</a>
+                    </div>
                     <div class="input-group">
                         <input type="password" id="loginPass" name="password" class="form-control"
                                placeholder="Nhập mật khẩu" required autocomplete="current-password">

@@ -46,6 +46,7 @@
 
             <p class="text-center small text-secondary mt-3 mb-0">
                 Đã có tài khoản? <a href="{{ route('login') }}" class="fw-semibold">Đăng nhập</a>
+                · <a href="{{ route('password.forgot') }}" class="fw-semibold">Quên mật khẩu?</a>
             </p>
         </div>
     </div>

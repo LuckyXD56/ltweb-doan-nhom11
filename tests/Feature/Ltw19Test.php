@@ -11,6 +11,8 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -205,5 +207,51 @@ class Ltw19Test extends TestCase
         $this->getJson('/api/rooms')->assertOk()->assertJsonPath('status', 'success');
         $this->getJson('/api/rooms/2')->assertOk()->assertJsonPath('status', 'success');
         $this->postJson('/api/appointments', [])->assertStatus(401);
+    }
+
+    public function test_forgot_and_reset_password_workflow(): void
+    {
+        $this->get('/dang-nhap')->assertOk()->assertSee('Quên mật khẩu?');
+        $this->get('/quen-mat-khau')->assertOk()->assertSee('Quên mật khẩu');
+
+        // Mismatched email does not issue OTP
+        $this->post('/quen-mat-khau', [
+            'phone' => '0904444444',
+            'email' => 'wrong@example.com',
+        ])->assertSessionHasErrors('phone');
+        $this->assertDatabaseCount('password_reset_tokens', 0);
+
+        // Matching phone + email creates hashed OTP in password_reset_tokens
+        $res = $this->post('/quen-mat-khau', [
+            'phone' => '0904444444',
+            'email' => 'phimmasone@sv.udn.vn',
+        ]);
+        $res->assertRedirect('/dat-lai-mat-khau?phone=0904444444');
+        $res->assertSessionHas('sandboxOtp');
+        $otp = $res->getSession()->get('sandboxOtp');
+        $this->assertMatchesRegularExpression('/^\d{6}$/', (string) $otp);
+
+        // Wrong OTP is rejected
+        $this->post('/dat-lai-mat-khau', [
+            'phone' => '0904444444',
+            'otp' => '000000',
+            'password' => 'newpass123',
+            'password_confirmation' => 'newpass123',
+        ])->assertSessionHasErrors('otp');
+
+        // Correct OTP updates password, removes token, and allows login
+        $this->post('/dat-lai-mat-khau', [
+            'phone' => '0904444444',
+            'otp' => $otp,
+            'password' => 'newpass123',
+            'password_confirmation' => 'newpass123',
+        ])->assertRedirect('/dang-nhap');
+
+        $this->assertDatabaseCount('password_reset_tokens', 0);
+        $user = User::where('phone', '0904444444')->firstOrFail();
+        $this->assertTrue(Hash::check('newpass123', $user->password));
+
+        $this->post('/dang-nhap', ['phone' => '0904444444', 'password' => 'newpass123'])
+            ->assertRedirect('/sinh-vien');
     }
 }

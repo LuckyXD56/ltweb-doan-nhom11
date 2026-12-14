@@ -18,6 +18,10 @@ Route::get('/dang-nhap', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/dang-nhap', [AuthController::class, 'login'])->name('login.post');
 Route::get('/dang-ky', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/dang-ky', [AuthController::class, 'register'])->name('register.post');
+Route::get('/quen-mat-khau', [AuthController::class, 'showForgotPassword'])->name('password.forgot');
+Route::post('/quen-mat-khau', [AuthController::class, 'sendResetOtp'])->middleware('throttle:10,1')->name('password.forgot.post');
+Route::get('/dat-lai-mat-khau', [AuthController::class, 'showResetPassword'])->name('password.reset.form');
+Route::post('/dat-lai-mat-khau', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.reset.post');
 Route::post('/dang-xuat', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function () {
